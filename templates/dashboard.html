@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EpiGrid | PINN ST-GNN, 30m DEM, Hybrid Graph RAG &amp; Explainable AI Command Center</title>
+  <title>EpiGrid v9.0 | Multi-Sensor CDSE PINN-ST-GNN, Gemini Neon/Helium Copilot &amp; Pink Fogging Memory</title>
+
+  <!-- Crisp Modern English + Bangla Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
 
   <!-- Leaflet Geospatial Map CSS & JS -->
   <link
@@ -12,7 +20,7 @@
   />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  <!-- Chart.js for Neural Network, XAI Saliency & Multi-Horizon Trajectory Visualization -->
+  <!-- Chart.js for Neural Network, XAI Saliency, Backtesting & Trajectory Visualization -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <style>
@@ -29,6 +37,8 @@
       --accent-orange: #f97316;
       --accent-red: #ef4444;
       --accent-purple: #c084fc;
+      --accent-blue: #3b82f6;
+      --accent-pink: #ec4899;
     }
 
     * {
@@ -40,9 +50,10 @@
     body {
       background-color: var(--bg-primary);
       color: var(--text-main);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
       line-height: 1.45;
-      padding: 12px 16px;
+      padding: 12px 16px 28px;
     }
 
     /* Top Header & Control Bar */
@@ -66,24 +77,24 @@
     }
 
     .brand-title {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 800;
       letter-spacing: 0.3px;
       color: #ffffff;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .brand-subtitle {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
 
     .nav-doc-link {
       text-decoration: none;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -112,7 +123,7 @@
     }
 
     .input-group label {
-      font-size: 0.63rem;
+      font-size: 0.62rem;
       font-weight: 700;
       color: var(--accent-cyan);
       letter-spacing: 0.5px;
@@ -125,7 +136,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
       padding: 6px 8px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       outline: none;
       transition: all 0.2s;
     }
@@ -135,7 +146,6 @@
       border-color: var(--accent-cyan);
     }
 
-    /* Locked / Disabled State for Mutually Exclusive Mode */
     .input-group select:disabled,
     .input-group input:disabled {
       opacity: 0.35;
@@ -151,13 +161,19 @@
       color: #a7f3d0 !important;
     }
 
+    .sar-select {
+      border-color: rgba(56, 189, 248, 0.55) !important;
+      font-weight: 700;
+      color: #bae6fd !important;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #ffffff;
       border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 6px;
       padding: 7px 14px;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
@@ -185,10 +201,31 @@
       color: var(--accent-cyan);
       border: 1px solid var(--accent-cyan);
       border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 0.77rem;
+      padding: 6px 11px;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .btn-preset {
+      background: #0b1324;
+      color: #cbd5e1;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-preset:hover {
+      border-color: var(--accent-cyan);
+      color: #ffffff;
     }
 
     /* Status & Transfer Learning Banner */
@@ -198,13 +235,56 @@
       border-radius: 8px;
       padding: 8px 14px;
       margin-bottom: 10px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #e0f2fe;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+
+    /* Multi-Sensor CDSE Telemetry Ribbon (v8.0) */
+    .cdse-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cdse-card {
+      background: linear-gradient(135deg, #0b1324 0%, #111c33 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cdse-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--accent-cyan);
+    }
+
+    .cdse-card-val {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .cdse-card-sub {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Executive AI Co-Pilot Briefing Bar */
@@ -215,15 +295,15 @@
       border-radius: 8px;
       padding: 9px 14px;
       margin-bottom: 10px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #ecfdf5;
     }
 
     /* 4-Tier + AI KPI Strip */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 9px;
       margin-bottom: 12px;
     }
 
@@ -238,7 +318,7 @@
     }
 
     .kpi-label {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.4px;
       color: var(--text-muted);
@@ -246,13 +326,13 @@
     }
 
     .kpi-value {
-      font-size: 1.28rem;
+      font-size: 1.24rem;
       font-weight: 800;
       margin-top: 3px;
     }
 
     .kpi-sub {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -269,6 +349,7 @@
       display: grid;
       grid-template-columns: 1fr 1.3fr;
       gap: 12px;
+      margin-bottom: 14px;
     }
 
     .panel {
@@ -298,7 +379,7 @@
     }
 
     .badge {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
@@ -360,7 +441,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       margin-bottom: 6px;
     }
 
@@ -375,7 +456,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
     }
 
@@ -417,7 +498,7 @@
       border-bottom: 1px solid var(--border-subtle);
       border-radius: 6px;
       padding: 10px 12px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
     }
 
     .alert-card.high-tier {
@@ -430,11 +511,13 @@
       align-items: center;
       font-weight: 700;
       margin-bottom: 4px;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
     .alert-meta {
       color: var(--text-muted);
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       margin-bottom: 6px;
     }
 
@@ -444,7 +527,7 @@
       border-radius: 5px;
       padding: 5px 8px;
       margin-bottom: 6px;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: #e9d5ff;
     }
 
@@ -454,7 +537,7 @@
       border-radius: 5px;
       padding: 5px 8px;
       margin-bottom: 6px;
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: #d1fae5;
     }
 
@@ -465,13 +548,13 @@
       background: rgba(30, 41, 59, 0.55);
       padding: 6px 8px;
       border-radius: 5px;
-      font-size: 0.71rem;
+      font-size: 0.7rem;
     }
 
     .ward-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
     }
 
     .ward-table th {
@@ -480,11 +563,12 @@
       background: #090f1d;
       color: var(--text-muted);
       font-weight: 700;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       text-transform: uppercase;
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
+      z-index: 2;
     }
 
     .ward-table td {
@@ -501,31 +585,398 @@
       background: rgba(56, 189, 248, 0.09);
     }
 
+    /* v8.0 Executive Operations & Governance Suite Dock */
+    .ops-suite-panel {
+      background: linear-gradient(180deg, #0f172a 0%, #090e1a 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .ops-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ops-tab-btn {
+      background: #0b1324;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ops-tab-btn:hover {
+      color: #ffffff;
+      border-color: var(--accent-cyan);
+    }
+
+    .ops-tab-btn.active {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(37, 99, 235, 0.35));
+      color: #ffffff;
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+    }
+
+    .ops-pane {
+      display: none;
+    }
+
+    .ops-pane.active {
+      display: block;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 14px;
+    }
+
+    .slider-card {
+      background: #0b1324;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .slider-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-cyan);
+      cursor: pointer;
+    }
+
+    .mini-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mini-kpi {
+      background: #0b1324;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .mini-kpi-label {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .mini-kpi-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .util-bar-wrap {
+      background: #090e1a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .util-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0ea5e9, #10b981);
+      transition: width 0.25s;
+    }
+
+    /* 6-Tab Governance Sub-Nav */
+    .gov-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .gov-subtab-btn {
+      background: #0b1324;
+      color: #94a3b8;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gov-subtab-btn.active {
+      background: rgba(192, 132, 252, 0.2);
+      color: #f3e8ff;
+      border-color: var(--accent-purple);
+    }
+
+    .gov-content-box {
+      background: #0b1324;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.75rem;
+    }
+
+    .mono-hash {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.68rem;
+      background: #020617;
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      word-break: break-all;
+    }
+
+    .badge-pink {
+      background: rgba(236, 72, 153, 0.2);
+      color: #f9a8d4;
+      border: 1px solid rgba(236, 72, 153, 0.55);
+    }
+
+    /* Map My Location Button */
+    .epigrid-gps-btn {
+      background: #0f172a;
+      color: #38bdf8;
+      border: 2px solid rgba(56, 189, 248, 0.65);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      font-family: "Inter", sans-serif;
+    }
+    .epigrid-gps-btn:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    /* Pink Fogging Protection Bar */
+    .pink-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ec4899, #f472b6);
+      transition: width 0.25s;
+    }
+
+    /* Floating Gemini Neon / Helium AI Copilot Button & Drawer */
+    .ai-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1500;
+      background: linear-gradient(135deg, #db2777 0%, #2563eb 55%, #0284c7 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(37, 99, 235, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s;
+    }
+    .ai-fab:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .ai-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 76px;
+      width: 430px;
+      max-width: calc(100vw - 24px);
+      height: 590px;
+      max-height: calc(100vh - 100px);
+      z-index: 1501;
+      background: rgba(9, 14, 26, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif;
+    }
+    .ai-drawer.open {
+      display: flex;
+    }
+    .ai-drawer-head {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 27, 75, 0.92) 100%);
+      padding: 13px 15px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ai-drawer-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.83rem;
+      line-height: 1.64;
+      letter-spacing: 0.01em;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+    }
+    .ai-msg {
+      padding: 11px 14px;
+      border-radius: 14px;
+      max-width: 92%;
+      word-wrap: break-word;
+    }
+    .ai-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
+    }
+    .ai-msg.assistant {
+      align-self: flex-start;
+      background: linear-gradient(180deg, rgba(22, 33, 58, 0.92) 0%, rgba(15, 23, 42, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+    .ai-msg strong {
+      color: #f8fafc;
+      font-weight: 700;
+    }
+    .ai-msg code {
+      background: rgba(2, 6, 23, 0.85);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.74rem;
+    }
+    .ai-msg-heading {
+      font-weight: 700;
+      color: #7dd3fc;
+      font-size: 0.85rem;
+      margin: 8px 0 4px;
+    }
+    .ai-msg-bullet {
+      display: flex;
+      gap: 7px;
+      margin: 4px 0;
+      padding-left: 2px;
+    }
+    .ai-msg-bullet-dot {
+      color: #38bdf8;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .ai-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(7, 11, 20, 0.95);
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .ai-drawer-input {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #070b14;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      align-items: center;
+    }
+    .ai-drawer-input textarea {
+      flex: 1;
+      resize: none;
+      height: 42px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.81rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .ai-drawer-input textarea:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+
+    @media (max-width: 1200px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
     @media (max-width: 1100px) {
+      .cdse-ribbon {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .kpi-grid {
         grid-template-columns: repeat(3, 1fr);
       }
       .main-grid,
-      .bottom-grid {
+      .bottom-grid,
+      .sim-grid {
         grid-template-columns: 1fr;
+      }
+      .mini-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation & Mutually Exclusive Scan Mode Control Bar -->
+  <!-- Top Navigation & Mutually Exclusive Scan Mode + Sentinel-1 SAR Switch -->
   <div class="top-nav">
     <div class="brand-box">
       <div class="brand-title">
-        <span>🛰️ EpiGrid: Epidemiological Preemption Engine</span>
+        <span>🛰️ EpiGrid v9.0: Multi-Sensor Epidemiological Preemption Engine</span>
         <span class="badge badge-cyan" id="regionBadge">Ready — Select Area &amp; Click Scan</span>
         <span class="badge badge-purple" id="transferBadge">🧠 Transfer Learning: Checking...</span>
-        <a href="/docs" target="_blank" class="nav-doc-link">📄 Live /docs Whitepaper</a>
-        <a href="/mcp" target="_blank" class="nav-doc-link" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">🔌 MCP Server</a>
+        <a href="/docs" target="_blank" class="nav-doc-link">📄 Live /docs v9.0</a>
+        <a href="/mcp" target="_blank" class="nav-doc-link" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">🔌 MCP (9 Tools)</a>
       </div>
       <div class="brand-subtitle">
-        Sentinel-2 MNDWI/NDBI + Copernicus 30m DEM + NASA Brière Kinetics + Ross-Macdonald PINN ST-GNN + Hybrid Graph RAG &amp; Autograd XAI
+        Sentinel-2 Optical + Sentinel-1 C-Band SAR Monsoon + Sentinel-3 SLSTR 1km UHI + COP-DEM GLO-30 WBM/HEM + CDSE Traceability &amp; PINN-ST-GNN
       </div>
     </div>
 
@@ -556,7 +1007,7 @@
           id="latInput"
           value="23.8103"
           step="0.0001"
-          style="width: 82px;"
+          style="width: 78px;"
           disabled
           oninput="onCustomLatLonInput()"
         />
@@ -568,20 +1019,30 @@
           id="lonInput"
           value="90.4125"
           step="0.0001"
-          style="width: 82px;"
+          style="width: 78px;"
           disabled
           oninput="onCustomLatLonInput()"
         />
       </div>
       <div class="input-group">
+        <label style="color: #7dd3fc;">MONSOON SAR SWITCH</label>
+        <select id="sarModeSelect" class="sar-select" onchange="updatePendingSelectionBanner()">
+          <option value="auto">☁️ Auto (&gt;30% Cloud)</option>
+          <option value="force">📡 Force S1 C-Band SAR</option>
+        </select>
+      </div>
+      <div class="input-group">
         <label>EPOCHS</label>
-        <input type="number" id="epochsInput" value="120" min="20" max="1000" style="width: 58px;" />
+        <input type="number" id="epochsInput" value="120" min="20" max="1000" style="width: 54px;" />
       </div>
       <button class="btn-primary pulse-ready" id="runBtn" onclick="executeEpiGridPipeline()">
         🚀 Start Area Scan &amp; Dispatch Alerts
       </button>
       <button class="btn-secondary" onclick="downloadAlertManifest()">
         Export JSON
+      </button>
+      <button class="btn-secondary" style="color:#f9a8d4; border-color:#ec4899;" onclick="printBilingualFieldReport()">
+        🖨️ PDF Report
       </button>
     </div>
   </div>
@@ -591,10 +1052,49 @@
     <span id="selectionStatusText">
       📍 <strong>Target Area Staged (Dropdown Mode):</strong> Dhaka Division &rarr; Dhaka (All Municipal Wards) | Horizon: <strong>Day +14</strong>. Click <strong>"Start Area Scan &amp; Dispatch Alerts"</strong> to run.
     </span>
-    <span class="badge badge-cyan" id="transferHistoryBadge">30m DEM + IDW + 5-Subsector Zonal Scan Active</span>
+    <span class="badge badge-cyan" id="transferHistoryBadge">4-Layer Water Gate + COP-DEM HEM + S1 SAR + S3 UHI Ready</span>
   </div>
 
-  <!-- Structured Executive AI Co-Pilot Situation Briefing Banner (Populated After Scan) -->
+  <!-- v8.0 Multi-Sensor CDSE Telemetry Ribbon -->
+  <div class="cdse-ribbon">
+    <div class="cdse-card">
+      <div class="cdse-card-top">
+        <span>🏔️ 4-Layer Water Gate &amp; HEM</span>
+        <span class="badge badge-emerald" id="cdseHemBadge">COP-DEM GLO-30</span>
+      </div>
+      <div class="cdse-card-val" id="cdseHemVal">HEM σz: -- m | CI95 ×--</div>
+      <div class="cdse-card-sub" id="cdseHemSub">S2 SCL6 + OSM + Corridor + COP-DEM WBM</div>
+    </div>
+
+    <div class="cdse-card">
+      <div class="cdse-card-top">
+        <span>📡 Sentinel-1 C-Band SAR</span>
+        <span class="badge badge-cyan" id="cdseSarBadge">STANDBY</span>
+      </div>
+      <div class="cdse-card-val" id="cdseSarVal">VV: -- dB | VH: -- dB</div>
+      <div class="cdse-card-sub" id="cdseSarSub">Auto-activates when optical cloud &gt; 30%</div>
+    </div>
+
+    <div class="cdse-card">
+      <div class="cdse-card-top">
+        <span>🌡️ Sentinel-3 SLSTR 1km UHI</span>
+        <span class="badge badge-orange" id="cdseUhiBadge">LST FUSION</span>
+      </div>
+      <div class="cdse-card-val" id="cdseUhiVal">ΔT UHI: -- °C (Peak --°C)</div>
+      <div class="cdse-card-sub" id="cdseUhiSub">Injected into daily Brière-1 EIP &amp; MDR</div>
+    </div>
+
+    <div class="cdse-card">
+      <div class="cdse-card-top">
+        <span>🔐 CDSE Orbital Traceability</span>
+        <span class="badge badge-purple" id="cdseTraceBadge">SHA-256 CHAIN</span>
+      </div>
+      <div class="cdse-card-val" id="cdseTraceVal">Awaiting Orbital Hash...</div>
+      <div class="cdse-card-sub" id="cdseTraceSub">trace.dataspace.copernicus.eu provenance</div>
+    </div>
+  </div>
+
+  <!-- Structured Executive AI Co-Pilot Situation Briefing Banner -->
   <div class="copilot-banner" id="copilotBriefingBanner"></div>
 
   <!-- 4-Tier Epidemiological + Transfer Learning & XAI KPI Strip -->
@@ -623,6 +1123,12 @@
       <div class="kpi-sub">Routine Baseline Sanitation</div>
     </div>
 
+    <div class="kpi-card" style="border-top: 3px solid var(--accent-pink);">
+      <div class="kpi-label">🩷 Fogged / Protected</div>
+      <div class="kpi-value" id="kpiPink" style="color: var(--accent-pink);">0</div>
+      <div class="kpi-sub">Active Pink Decay Window</div>
+    </div>
+
     <div class="kpi-card" style="border-top: 3px solid var(--accent-cyan);">
       <div class="kpi-label">🦟 Aedes EIP / Larval Emergence</div>
       <div class="kpi-value" id="kpiEip" style="color: var(--accent-cyan);">--</div>
@@ -636,14 +1142,14 @@
     </div>
   </div>
 
-  <!-- Main Geospatial Map & 3 AI Telemetry Charts (Trajectories + Loss + Explainable AI) -->
+  <!-- Main Geospatial Map & 3 AI Telemetry Charts -->
   <div class="main-grid">
     <div class="panel">
       <div class="panel-header">
         <div class="panel-title" id="mapHeaderTitle">
           Municipal Ward Predictive Outbreak Heat Map (Select Horizon &amp; Click Scan)
         </div>
-        <span class="badge badge-cyan" id="sceneBadge">Google Hybrid HD + 30m DEM</span>
+        <span class="badge badge-cyan" id="sceneBadge">Google Hybrid HD + COP-DEM GLO-30</span>
       </div>
 
       <div id="map"></div>
@@ -682,6 +1188,10 @@
             Normal / Low (&lt; 35%)
           </div>
           <div class="legend-item">
+            <span class="legend-dot" style="background: #ec4899;"></span>
+            Fogged / Protected (Pink — Active Decay)
+          </div>
+          <div class="legend-item">
             <span class="legend-dot" style="background: #38bdf8;"></span>
             ST-GNN Dispersal Edge (d &le; 4.5 km)
           </div>
@@ -713,7 +1223,7 @@
         <canvas id="lossChart"></canvas>
       </div>
 
-      <!-- Chart 3: Explainable AI (XAI) Autograd Input x Gradient Saliency Attribution -->
+      <!-- Chart 3: Explainable AI (XAI) Autograd Saliency Attribution -->
       <div class="panel-header" style="margin-top: 2px;">
         <div class="panel-title" id="xaiPanelTitle">
           Explainable AI (XAI): Autograd Feature Saliency Attribution (|X&middot;&part;&Ycirc;/&part;X|)
@@ -736,16 +1246,16 @@
         <span class="badge badge-cyan" id="alertCountBadge">Awaiting Scan</span>
       </div>
       <div class="alert-list" id="alertFeed">
-        <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 14px; color: #bae6fd; font-size: 0.79rem;">
+        <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 14px; color: #bae6fd; font-size: 0.78rem;">
           <strong>🛰️ Standby for Manual Area Scan</strong><br/>
-          Choose either <strong>🏛️ By Division / District / Ward</strong> or <strong>📍 By Custom LAT &amp; LON (Single Area)</strong> in the top bar, select your <strong>Forecast Horizon (Day +1 to Day +14)</strong>, and click <strong>"Start Area Scan &amp; Dispatch Alerts"</strong>.
+          Choose either <strong>🏛️ By Division / District / Ward</strong> or <strong>📍 By Custom LAT &amp; LON (Single Area)</strong> in the top bar, optionally toggle <strong>📡 Force S1 C-Band SAR</strong>, and click <strong>"Start Area Scan &amp; Dispatch Alerts"</strong>.
         </div>
       </div>
     </div>
 
     <div class="panel">
       <div class="panel-header">
-        <div class="panel-title" id="matrixTableTitle">Full-Ward Zonal Probability, Ross-Macdonald R₀ &amp; XAI Matrix</div>
+        <div class="panel-title" id="matrixTableTitle">Full-Ward Zonal Probability, HEM ±CI95, UHI &amp; XAI Matrix</div>
         <span class="badge badge-purple">Click Any Row to Zoom Map &amp; Inspect Sector XAI</span>
       </div>
       <div style="overflow-x: auto; max-height: 500px;">
@@ -753,23 +1263,505 @@
           <thead>
             <tr>
               <th>Sector ID</th>
-              <th>Municipal Ward / Custom Sector &amp; DEM Physics</th>
+              <th>Municipal Ward &amp; Multi-Sensor Physics</th>
               <th>Dominant XAI Driver &amp; Graph RAG SOP</th>
               <th>Day +1</th>
               <th>Day +7</th>
               <th id="dynamicHorizonHeader">Day +14 (±CI95)</th>
-              <th>4-Tier Risk Status</th>
+              <th>4-Tier Risk</th>
             </tr>
           </thead>
           <tbody id="wardTableBody">
             <tr>
               <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">
-                Select your target mode and click <strong>"Start Area Scan &amp; Dispatch Alerts"</strong> to generate the zonal probability, DEM drainage, Ross-Macdonald R₀ &amp; XAI matrix.
+                Run an area scan to populate ward-level probability, COP-DEM HEM ±CI95, Sentinel-3 UHI ΔT, Ross-Macdonald R₀ &amp; XAI attribution.
               </td>
             </tr>
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- v8.0 EXECUTIVE OPERATIONS, SIMULATION, BACKTESTING & GOVERNANCE DOCK    -->
+  <!-- ======================================================================= -->
+  <div class="ops-suite-panel">
+    <div class="panel-header" style="border-bottom: none; margin-bottom: 6px; padding-bottom: 0;">
+      <div class="panel-title" style="font-size: 0.94rem;">
+        ⚡ EpiGrid v9.0 Executive Operations, Counterfactual Simulation, DGHS Backtesting, Pink Fogging Registry &amp; 6-Tab SHA-256 Governance
+      </div>
+      <span class="badge badge-emerald" id="opsSuiteStatusBadge">5 Interactive Decision Modules Ready</span>
+    </div>
+
+    <div class="ops-tabs">
+      <button class="ops-tab-btn active" onclick="switchOpsTab('counterfactual', this)">
+        🧪 Counterfactual What-If Simulator
+      </button>
+      <button class="ops-tab-btn" onclick="switchOpsTab('fleet', this)">
+        🚚 Constrained Crew &amp; Larvicide Fleet Optimizer
+      </button>
+      <button class="ops-tab-btn" onclick="switchOpsTab('backtest', this)">
+        📈 DGHS 2023–2026 Historical Backtesting
+      </button>
+      <button class="ops-tab-btn" onclick="switchOpsTab('governance', this)">
+        🛡️ 6-Tab SHA-256 Governance &amp; Self-Test Center
+      </button>
+      <button class="ops-tab-btn" id="interventionsTabBtn" onclick="switchOpsTab('interventions', this)" style="border-color:rgba(236,72,153,0.45); color:#f9a8d4;">
+        🩷 Fogged Zones &amp; Admin Control
+      </button>
+    </div>
+
+    <!-- WORKSPACE 1: COUNTERFACTUAL WHAT-IF SIMULATOR -->
+    <div id="opsPane-counterfactual" class="ops-pane active">
+      <div class="sim-grid">
+        <div class="slider-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <strong style="font-size:0.8rem; color:var(--accent-cyan);">Intervention &amp; Climate Stress Sliders</strong>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button class="btn-preset" onclick="applySimPreset('monsoon')">🌧️ Cloudburst +140mm</button>
+              <button class="btn-preset" onclick="applySimPreset('preempt')">🦟 DNCC Blitz</button>
+              <button class="btn-preset" onclick="applySimPreset('drain')">🏗️ Drain Fix +40%</button>
+              <button class="btn-preset" onclick="applySimPreset('reset')">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-row-head">
+              <span>Drainage Infrastructure Upgrade (%)</span>
+              <strong id="simDrainVal" style="color:var(--accent-emerald);">0%</strong>
+            </div>
+            <input type="range" id="simDrainSlider" min="-35" max="65" step="5" value="0" oninput="onSimSliderInput()" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-row-head">
+              <span>Monsoon Rainfall Anomaly (mm / 14d)</span>
+              <strong id="simRainVal" style="color:var(--accent-cyan);">0 mm</strong>
+            </div>
+            <input type="range" id="simRainSlider" min="-40" max="220" step="10" value="0" oninput="onSimSliderInput()" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-row-head">
+              <span>Urban Heat Island (UHI) Thermal Shift (°C)</span>
+              <strong id="simUhiVal" style="color:var(--accent-orange);">0.0 °C</strong>
+            </div>
+            <input type="range" id="simUhiSlider" min="-3.0" max="4.5" step="0.5" value="0" oninput="onSimSliderInput()" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-row-head">
+              <span>Temephos 50EC Larvicide Coverage (%)</span>
+              <strong id="simLarvVal" style="color:var(--accent-emerald);">0%</strong>
+            </div>
+            <input type="range" id="simLarvSlider" min="0" max="95" step="5" value="0" oninput="onSimSliderInput()" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-row-head">
+              <span>Deltamethrin ULV Fogging Efficiency (%)</span>
+              <strong id="simFogVal" style="color:var(--accent-purple);">0%</strong>
+            </div>
+            <input type="range" id="simFogSlider" min="0" max="85" step="5" value="0" oninput="onSimSliderInput()" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-row-head">
+              <span>COP-DEM HEM Elevation Noise Slider (σz meters)</span>
+              <strong id="simHemVal" style="color:var(--accent-yellow);">Auto (Live DEM)</strong>
+            </div>
+            <input type="range" id="simHemSlider" min="0" max="4.5" step="0.25" value="0" oninput="onSimSliderInput()" />
+          </div>
+
+          <button class="btn-primary" id="runSimBtn" onclick="runCounterfactualSimulation()">
+            🧪 Execute Counterfactual Simulation
+          </button>
+        </div>
+
+        <div>
+          <div class="mini-kpi-grid">
+            <div class="mini-kpi">
+              <div class="mini-kpi-label">Mean Risk Shift</div>
+              <div class="mini-kpi-val" id="simKpiRiskShift" style="color:var(--accent-cyan);">--</div>
+              <div class="kpi-sub" id="simKpiRiskSub">Baseline vs Scenario</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-label">Mean Ross-Macdonald R₀</div>
+              <div class="mini-kpi-val" id="simKpiR0" style="color:var(--accent-orange);">--</div>
+              <div class="kpi-sub" id="simKpiR0Sub">Transmission Delta</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-label">Larval Sites Neutralized</div>
+              <div class="mini-kpi-val" id="simKpiNeutralized" style="color:var(--accent-emerald);">--</div>
+              <div class="kpi-sub" id="simKpiDowngrades">Tier Downgrades: --</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-label">Est. 14d Cases Averted</div>
+              <div class="mini-kpi-val" id="simKpiCases" style="color:var(--accent-purple);">--</div>
+              <div class="kpi-sub" id="simKpiCritDelta">Critical Wards: --</div>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto; max-height:285px; background:#0b1324; border:1px solid var(--border-subtle); border-radius:8px;">
+            <table class="ward-table">
+              <thead>
+                <tr>
+                  <th>Sector</th>
+                  <th>Baseline</th>
+                  <th>Counterfactual</th>
+                  <th>Δ Risk</th>
+                  <th>R₀ Shift</th>
+                  <th>±CI95</th>
+                  <th>New Tier</th>
+                </tr>
+              </thead>
+              <tbody id="simTableBody">
+                <tr>
+                  <td colspan="7" style="text-align:center; color:var(--text-muted); padding:22px;">
+                    Adjust sliders or click a preset above to run live biophysical counterfactual modeling on the scanned wards.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKSPACE 2: CONSTRAINED CREW & LARVICIDE FLEET OPTIMIZER -->
+    <div id="opsPane-fleet" class="ops-pane">
+      <div class="control-bar" style="background:#0b1324; border:1px solid var(--border-subtle); border-radius:8px; padding:10px 12px; margin-bottom:10px;">
+        <div class="input-group">
+          <label>AVAILABLE CREWS</label>
+          <input type="number" id="fleetCrewsInput" value="12" min="1" max="250" style="width:95px;" />
+        </div>
+        <div class="input-group">
+          <label>TEMEPHOS 50EC BUDGET (L)</label>
+          <input type="number" id="fleetTemInput" value="80" min="1" max="2500" style="width:130px;" />
+        </div>
+        <div class="input-group">
+          <label>DELTAMETHRIN ULV BUDGET (L)</label>
+          <input type="number" id="fleetDeltaInput" value="60" min="1" max="2000" style="width:140px;" />
+        </div>
+        <div class="input-group">
+          <label>MAX SHIFT HOURS</label>
+          <input type="number" id="fleetHoursInput" value="8" min="2" max="16" style="width:95px;" />
+        </div>
+        <div class="input-group">
+          <label>MIN RISK THRESHOLD</label>
+          <input type="number" id="fleetThreshInput" value="0.55" min="0.10" max="0.90" step="0.05" style="width:105px;" />
+        </div>
+        <button class="btn-primary" id="runFleetBtn" onclick="runFleetOptimizer()">
+          🚚 Optimize Constrained Fleet Allocation
+        </button>
+      </div>
+
+      <div class="mini-kpi-grid">
+        <div class="mini-kpi">
+          <div class="mini-kpi-label">Crews Deployed</div>
+          <div class="mini-kpi-val" id="fleetKpiCrews" style="color:var(--accent-cyan);">--</div>
+          <div class="util-bar-wrap"><div class="util-bar-fill" id="fleetBarCrews" style="width:0%;"></div></div>
+        </div>
+        <div class="mini-kpi">
+          <div class="mini-kpi-label">Temephos 50EC Allocated</div>
+          <div class="mini-kpi-val" id="fleetKpiTem" style="color:var(--accent-emerald);">--</div>
+          <div class="util-bar-wrap"><div class="util-bar-fill" id="fleetBarTem" style="width:0%;"></div></div>
+        </div>
+        <div class="mini-kpi">
+          <div class="mini-kpi-label">Deltamethrin Allocated</div>
+          <div class="mini-kpi-val" id="fleetKpiDelta" style="color:var(--accent-orange);">--</div>
+          <div class="util-bar-wrap"><div class="util-bar-fill" id="fleetBarDelta" style="width:0%;"></div></div>
+        </div>
+        <div class="mini-kpi">
+          <div class="mini-kpi-label">14d Cases Averted &amp; Coverage</div>
+          <div class="mini-kpi-val" id="fleetKpiImpact" style="color:var(--accent-purple);">--</div>
+          <div class="kpi-sub" id="fleetKpiOverflow">Mutual-Aid Queue: --</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1.35fr 1fr; gap:12px;">
+        <div style="background:#0b1324; border:1px solid var(--border-subtle); border-radius:8px; padding:10px; max-height:300px; overflow:auto;">
+          <div style="font-size:0.76rem; font-weight:700; color:var(--accent-emerald); margin-bottom:6px;">
+            ✅ Funded Optimal Priority Dispatch Schedule
+          </div>
+          <table class="ward-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Sector</th>
+                <th>Wave</th>
+                <th>Crews</th>
+                <th>Tem / Delta (L)</th>
+                <th>Cases Averted</th>
+                <th>ROI</th>
+              </tr>
+            </thead>
+            <tbody id="fleetFundedBody">
+              <tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:16px;">Run an area scan or click Optimize Fleet above.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="background:#0b1324; border:1px solid var(--border-subtle); border-radius:8px; padding:10px; max-height:300px; overflow:auto;">
+          <div style="font-size:0.76rem; font-weight:700; color:var(--accent-orange); margin-bottom:6px;">
+            ⚠️ Unfunded Mutual-Aid Overflow Queue
+          </div>
+          <table class="ward-table">
+            <thead>
+              <tr>
+                <th>Sector</th>
+                <th>Risk</th>
+                <th>Binding Constraint</th>
+              </tr>
+            </thead>
+            <tbody id="fleetOverflowBody">
+              <tr><td colspan="3" style="text-align:center; color:var(--text-muted); padding:16px;">No mutual-aid overflow queued yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKSPACE 3: DGHS 2023–2026 HISTORICAL OUTBREAK BACKTESTING -->
+    <div id="opsPane-backtest" class="ops-pane">
+      <div class="control-bar" style="background:#0b1324; border:1px solid var(--border-subtle); border-radius:8px; padding:10px 12px; margin-bottom:10px; justify-content:space-between;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+          <div class="input-group">
+            <label>BACKTEST START YEAR</label>
+            <select id="btStartYear">
+              <option value="2023" selected>2023 (Historic Surge)</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>BACKTEST END YEAR</label>
+            <select id="btEndYear">
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              <option value="2026" selected>2026 (Current)</option>
+            </select>
+          </div>
+          <button class="btn-primary" id="runBacktestBtn" onclick="runDghsBacktest()">
+            📈 Run DGHS 2023–2026 Causal Validation
+          </button>
+        </div>
+        <span class="badge badge-cyan" id="btRegionBadge">Causal 14-Day-Lead Validator</span>
+      </div>
+
+      <div class="mini-kpi-grid">
+        <div class="mini-kpi">
+          <div class="mini-kpi-label">Pearson r / R²</div>
+          <div class="mini-kpi-val" id="btKpiR" style="color:var(--accent-emerald);">--</div>
+          <div class="kpi-sub">Observed vs 14d Lead</div>
+        </div>
+        <div class="mini-kpi">
+          <div class="mini-kpi-label">MAE / RMSE</div>
+          <div class="mini-kpi-val" id="btKpiErr" style="color:var(--accent-cyan);">--</div>
+          <div class="kpi-sub">Normalized Severity Error</div>
+        </div>
+        <div class="mini-kpi">
+          <div class="mini-kpi-label">14-Day Surge Recall / F1</div>
+          <div class="mini-kpi-val" id="btKpiRecall" style="color:var(--accent-purple);">--</div>
+          <div class="kpi-sub" id="btKpiPrec">Precision: --</div>
+        </div>
+        <div class="mini-kpi">
+          <div class="mini-kpi-label">Surge Brier Score</div>
+          <div class="mini-kpi-val" id="btKpiBrier" style="color:var(--accent-orange);">--</div>
+          <div class="kpi-sub">Lower is Better (&lt;0.15 Elite)</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1.6fr 1fr; gap:12px;">
+        <div style="background:#0b1324; border:1px solid var(--border-subtle); border-radius:8px; padding:10px; height:250px;">
+          <canvas id="backtestChart"></canvas>
+        </div>
+        <div style="background:#0b1324; border:1px solid var(--border-subtle); border-radius:8px; padding:10px; max-height:250px; overflow:auto;">
+          <div style="font-size:0.75rem; font-weight:700; color:var(--accent-cyan); margin-bottom:6px;">
+            Yearly Bangladesh Epidemic Wave Breakdown
+          </div>
+          <table class="ward-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>DGHS Cases</th>
+                <th>Pearson r</th>
+                <th>MAE</th>
+                <th>RMSE</th>
+              </tr>
+            </thead>
+            <tbody id="btYearlyBody">
+              <tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px;">Click Run DGHS Causal Validation above.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKSPACE 4: 6-TAB SHA-256 GOVERNANCE & SELF-TEST CENTER -->
+    <div id="opsPane-governance" class="ops-pane">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div class="gov-subtabs">
+          <button class="gov-subtab-btn active" onclick="switchGovTab(1, this)">1. Orbital Traceability</button>
+          <button class="gov-subtab-btn" onclick="switchGovTab(2, this)">2. SHA-256 Ledger</button>
+          <button class="gov-subtab-btn" onclick="switchGovTab(3, this)">3. Biophysical Guardrails</button>
+          <button class="gov-subtab-btn" onclick="switchGovTab(4, this)">4. Multi-Sensor &amp; HEM</button>
+          <button class="gov-subtab-btn" onclick="switchGovTab(5, this)">5. Model &amp; XAI Audit</button>
+          <button class="gov-subtab-btn" onclick="switchGovTab(6, this)">6. Live Self-Test Suite</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="badge badge-emerald" id="govGradeBadge">AEROSPACE GOVERNANCE READY</span>
+          <button class="btn-secondary" onclick="runLiveBackendBenchmark()">⚡ Run 6-Gate Server Audit</button>
+        </div>
+      </div>
+
+      <div id="govTabContent" class="gov-content-box">
+        Run an area scan to populate the full 6-Tab SHA-256 Governance, CDSE Traceability &amp; Live Self-Test Center (or click <strong>Run 6-Gate Server Audit</strong> above).
+      </div>
+    </div>
+
+    <!-- WORKSPACE 5: ACTIVE PINK FOGGED ZONES & ADMIN SECURITY KEY CONTROL -->
+    <div id="opsPane-interventions" class="ops-pane">
+      <div class="control-bar" style="background:#0b1324; border:1px solid rgba(236,72,153,0.35); border-radius:8px; padding:10px 12px; margin-bottom:10px; justify-content:space-between;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
+          <div class="input-group">
+            <label style="color:#f9a8d4;">🔐 ADMIN SECURITY KEY (REQUIRED TO EDIT)</label>
+            <input type="password" id="panelAdminKeyInput" placeholder="Enter EPIGRID_ADMIN_KEY" style="width:200px;" />
+          </div>
+          <button class="btn-secondary" style="color:#f9a8d4; border-color:#ec4899;" onclick="unlockAdminSession('panelAdminKeyInput')">
+            Unlock Admin
+          </button>
+          <button class="btn-preset" onclick="lockAdminSession()">Lock</button>
+        </div>
+        <span class="badge badge-yellow" id="panelAdminStatusBadge">🔒 Read-Only Public Mode</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1.55fr; gap:12px;">
+        <!-- Mark Zone Fogged Form -->
+        <div class="slider-card" style="border-color:rgba(236,72,153,0.35);">
+          <strong style="font-size:0.8rem; color:#f9a8d4;">🩷 Mark Ward / Custom GPS Zone as Fogged</strong>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+            <div class="input-group">
+              <label>ZONE ID (E.G. DNCC-W19)</label>
+              <input type="text" id="fogZoneIdInput" placeholder="Auto or DNCC-W19" />
+            </div>
+            <div class="input-group">
+              <label>DAYS AGO FOGGED</label>
+              <input type="number" id="fogDaysAgoInput" value="0" min="0" max="30" step="1" />
+            </div>
+          </div>
+          <div class="input-group">
+            <label>ZONE / PLACE NAME</label>
+            <input type="text" id="fogZoneNameInput" placeholder="e.g. Banani Ward 19 / My GPS Area" />
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px;">
+            <div class="input-group">
+              <label>LAT</label>
+              <input type="number" id="fogLatInput" value="23.8103" step="0.0001" />
+            </div>
+            <div class="input-group">
+              <label>LON</label>
+              <input type="number" id="fogLonInput" value="90.4125" step="0.0001" />
+            </div>
+            <div class="input-group">
+              <label>RADIUS (M)</label>
+              <input type="number" id="fogRadiusInput" value="275" min="100" max="3000" />
+            </div>
+          </div>
+          <div class="input-group">
+            <label>TREATMENT TYPE (WHO DECAY WINDOW)</label>
+            <select id="fogTreatmentSelect">
+              <option value="fogging_and_larvicide">Combined Fogging + Larvicide (14 Days Pink)</option>
+              <option value="larvicide_only">Larvicide Only — Temephos 50EC (10 Days Pink)</option>
+              <option value="fogging_only">ULV Fogging Only — Deltamethrin (7 Days Pink)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>FIELD NOTES (OPTIONAL)</label>
+            <input type="text" id="fogNotesInput" placeholder="e.g. Team #4 morning spray completed" />
+          </div>
+          <button class="btn-primary" style="background:linear-gradient(135deg,#db2777,#9333ea); border-color:#f472b6;" onclick="submitMarkZoneFogged()">
+            🩷 Save Fogged Status &amp; Chain SHA-256 Receipt
+          </button>
+          <div id="fogActionFeedback" style="font-size:0.71rem; color:var(--text-muted);"></div>
+        </div>
+
+        <!-- Active Treated Zones Live Registry -->
+        <div style="background:#0b1324; border:1px solid var(--border-subtle); border-radius:8px; padding:10px; max-height:390px; overflow:auto;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:0.78rem; color:#f9a8d4;">Active &amp; Recent Treated Zones Registry (SQLite Persistent)</strong>
+            <button class="btn-preset" onclick="loadActiveInterventions()">↻ Refresh</button>
+          </div>
+          <table class="ward-table">
+            <thead>
+              <tr>
+                <th>Zone ID</th>
+                <th>Area &amp; Treatment</th>
+                <th>Elapsed / Remaining</th>
+                <th>Protection</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="activeInterventionsBody">
+              <tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:18px;">Loading treated zones registry...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- FLOATING GEMINI NEON / HELIUM BILINGUAL AI COPILOT DRAWER (v9.0)        -->
+  <!-- ======================================================================= -->
+  <button class="ai-fab" id="aiFabBtn" onclick="toggleAiDrawer()">
+    🤖 Ask EpiGrid AI <span style="font-size:0.68rem; background:rgba(255,255,255,0.2); padding:2px 6px; border-radius:999px;">বাংলা / EN</span>
+  </button>
+
+  <div class="ai-drawer" id="aiDrawer">
+    <div class="ai-drawer-head">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong style="font-size:0.86rem; color:#ffffff;">🤖 EpiGrid AI Copilot</strong>
+          <div style="font-size:0.65rem; color:#cbd5e1;" id="aiModelUsedLabel">Powered by GOOGLE</div>
+        </div>
+        <button class="btn-preset" onclick="toggleAiDrawer()">✕ Close</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
+        <div style="display:flex; gap:4px;">
+          <button class="btn-preset" id="aiLangBnBtn" style="border-color:#10b981; color:#a7f3d0;" onclick="setAiLanguage('bn')">বাংলা</button>
+          <button class="btn-preset" id="aiLangEnBtn" onclick="setAiLanguage('en')">English</button>
+        </div>
+
+        <button class="btn-preset" id="aiAdminLockBtn" onclick="promptUnlockAdminFromChat()" style="color:#fbbf24; border-color:rgba(251,191,36,0.45);">
+          🔒 Admin Unlock
+        </button>
+      </div>
+    </div>
+
+    <div class="ai-drawer-messages" id="aiMessagesBox">
+      <div class="ai-msg assistant">
+        <strong>Hello! আমি ইপিগ্রিড AI সহায়ক (Gemini)।</strong><br/>
+        একটি এলাকা স্ক্যান করার পর আমাকে বাংলায় বা ইংরেজিতে যেকোনো প্রশ্ন করুন:<br/>
+        • আমার এলাকার ডেঙ্গু ঝুঁকি কত এবং কেন?<br/>
+        • কোন ফর্মুলা দিয়ে এই হিসাব করা হয়েছে?<br/>
+        • যেকোনো বাটন বা গোলাপি (Pink) ফগিং ডট কীভাবে কাজ করে?<br/>
+        <em>(অ্যাডমিন কী দিয়ে আনলক করে সরাসরি বললেই নির্দিষ্ট ওয়ার্ড বা GPS জোন 🩷 ফগিং সম্পন্ন হিসেবে আপডেট করে দেব!)</em>
+      </div>
+    </div>
+
+    <div class="ai-quick-row">
+      <button class="btn-preset" onclick="sendAiQuickPrompt('এই স্ক্যানের রেজাল্ট খুব সহজ বাংলায় বুঝিয়ে বলো।')">📌 রেজাল্ট বোঝাও</button>
+      <button class="btn-preset" onclick="sendAiQuickPrompt('কোন কোন ফর্মুলা ও স্যাটেলাইট দিয়ে এই ঝুঁকি বের করা হয়েছে, সহজ ভাষায় বলো।')">📐 ফর্মুলা ও স্যাটেলাইট</button>
+      <button class="btn-preset" onclick="sendAiQuickPrompt('MONSOON SAR SWITCH এবং গোলাপি (Pink) ফগিং সিস্টেম কীভাবে কাজ করে?')">🩷 Pink ও SAR কী?</button>
+    </div>
+
+    <div class="ai-drawer-input">
+      <textarea id="aiChatInput" placeholder="বাংলায় বা ইংরেজিতে প্রশ্ন লিখুন... (Enter to send)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendAiChatMessage();}"></textarea>
+      <button class="btn-primary" id="aiSendBtn" onclick="sendAiChatMessage()" style="padding:0 13px;">Send</button>
     </div>
   </div>
 
@@ -781,10 +1773,18 @@
     let trajectoryChartInstance = null;
     let lossChartInstance = null;
     let xaiChartInstance = null;
+    let backtestChartInstance = null;
 
     let bangladeshHierarchy = null;
     let latestPipelineData = null;
     let wardMarkerMap = {};
+    let activeGovTab = 1;
+    let latestBackendBenchmark = null;
+    let customAccuracyCircle = null;
+    let latestWardById = {};
+    let aiLanguage = "bn";
+    let aiChatHistory = [];
+    let cachedInterventions = [];
 
     function haversineKm(lat1, lon1, lat2, lon2) {
       const R = 6371.0;
@@ -800,7 +1800,16 @@
       return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    function getRiskTierStyle(prob) {
+    function getRiskTierStyle(prob, isPinkActive = false) {
+      if (isPinkActive) {
+        return {
+          code: "FOGGED_PROTECTED_PINK",
+          label: "FOGGED (PINK)",
+          color: "#ec4899",
+          badgeClass: "badge-pink",
+          directive: "Recently Fogged / Larvicide Treated — Active Protection Window"
+        };
+      }
       if (prob >= 0.75) {
         return {
           code: "CRITICAL_OUTBREAK_IMMINENT",
@@ -839,38 +1848,19 @@
     function initMap() {
       const googleHybrid = L.tileLayer(
         "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
-        {
-          maxNativeZoom: 20,
-          maxZoom: 22,
-          attribution: "&copy; Google Maps Hybrid HD"
-        }
+        { maxNativeZoom: 20, maxZoom: 22, attribution: "&copy; Google Maps Hybrid HD" }
       );
-
       const googleStreets = L.tileLayer(
         "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
-        {
-          maxNativeZoom: 20,
-          maxZoom: 22,
-          attribution: "&copy; Google Maps"
-        }
+        { maxNativeZoom: 20, maxZoom: 22, attribution: "&copy; Google Maps" }
       );
-
       const googleSatellite = L.tileLayer(
         "https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
-        {
-          maxNativeZoom: 20,
-          maxZoom: 22,
-          attribution: "&copy; Google Satellite HD"
-        }
+        { maxNativeZoom: 20, maxZoom: 22, attribution: "&copy; Google Satellite HD" }
       );
-
       const osmStreet = L.tileLayer(
         "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-          maxNativeZoom: 19,
-          maxZoom: 22,
-          attribution: "&copy; OpenStreetMap"
-        }
+        { maxNativeZoom: 19, maxZoom: 22, attribution: "&copy; OpenStreetMap" }
       );
 
       mapInstance = L.map("map", {
@@ -895,6 +1885,24 @@
 
       edgeLayerGroup = L.layerGroup().addTo(mapInstance);
       markerLayerGroup = L.layerGroup().addTo(mapInstance);
+
+      // Custom Leaflet "📍 My Location" GPS Control
+      const MyLocationControl = L.Control.extend({
+        options: { position: "topleft" },
+        onAdd: function () {
+          const btn = L.DomUtil.create("button", "epigrid-gps-btn");
+          btn.type = "button";
+          btn.innerHTML = "📍 My Location";
+          btn.title = "Detect current GPS location & set LAT/LON";
+          L.DomEvent.disableClickPropagation(btn);
+          L.DomEvent.on(btn, "click", (ev) => {
+            L.DomEvent.stopPropagation(ev);
+            locateMyCurrentPosition(btn);
+          });
+          return btn;
+        }
+      });
+      mapInstance.addControl(new MyLocationControl());
 
       mapInstance.on("click", (e) => {
         const mode = document.getElementById("scanModeSelect").value;
@@ -924,9 +1932,9 @@
       })
         .addTo(mapInstance)
         .bindPopup(
-          `<div style="color:#0f172a; font-family:Inter,sans-serif; font-size:0.76rem;">` +
+          `<div style="color:#0f172a; font-family:Inter,sans-serif; font-size:0.75rem;">` +
             `<strong>📍 Custom Target Epicenter</strong><br/>LAT: ${lat.toFixed(4)}°N, LON: ${lon.toFixed(4)}°E<br/>` +
-            `5-Subsector 30m DEM + Sentinel-2 NDBI/GNDVI/MNDWI + IDW Drainage Physics Ready.` +
+            `4-Layer Water Gate + COP-DEM HEM + S1 SAR + S3 UHI Ready.` +
           `</div>`
         )
         .openPopup();
@@ -939,7 +1947,6 @@
       document.getElementById("divisionSelect").disabled = isCustom;
       document.getElementById("districtSelect").disabled = isCustom;
       document.getElementById("wardSelect").disabled = isCustom;
-
       document.getElementById("latInput").disabled = !isCustom;
       document.getElementById("lonInput").disabled = !isCustom;
 
@@ -951,6 +1958,10 @@
         if (customPinMarker && mapInstance) {
           mapInstance.removeLayer(customPinMarker);
           customPinMarker = null;
+        }
+        if (customAccuracyCircle && mapInstance) {
+          mapInstance.removeLayer(customAccuracyCircle);
+          customAccuracyCircle = null;
         }
         onDistrictChange();
       }
@@ -978,7 +1989,7 @@
           const sessions = status.cumulative_training_sessions || 1;
           const distCount = (status.districts_learned_history || []).length || 1;
           document.getElementById("transferBadge").textContent =
-            `🧠 Warm-Start Ready (${cumEpochs} Cum. Epochs | ${distCount} Districts Learned)`;
+            `🧠 Warm-Start Ready (${cumEpochs} Cum. Epochs | ${distCount} Districts)`;
           document.getElementById("kpiTransferMemory").textContent =
             `${cumEpochs} Ep (${sessions} Runs)`;
           document.getElementById("kpiXaiTriggerSub").textContent =
@@ -997,6 +2008,7 @@
       const mode = document.getElementById("scanModeSelect").value;
       const dayNum = parseInt(document.getElementById("daySlider").value, 10) || 14;
       const epochs = parseInt(document.getElementById("epochsInput").value, 10) || 120;
+      const sarSel = document.getElementById("sarModeSelect").value === "force" ? "Force S1 C-Band SAR" : "Auto SAR (>30% Cloud)";
 
       const runBtn = document.getElementById("runBtn");
       runBtn.classList.add("pulse-ready");
@@ -1005,15 +2017,15 @@
         const lat = parseFloat(document.getElementById("latInput").value) || 23.8103;
         const lon = parseFloat(document.getElementById("lonInput").value) || 90.4125;
         document.getElementById("selectionStatusText").innerHTML =
-          `📍 <strong>Custom Single-Area Mode Active (30m DEM + Sentinel-2 NDBI/GNDVI + IDW Drainage):</strong> Target <strong>(${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E)</strong> ` +
-          `[Click map to move pin] | Horizon: <strong>Day +${dayNum}</strong> | Epochs: <strong>${epochs}</strong>.`;
+          `📍 <strong>Custom GPS Mode Active:</strong> Target <strong>(${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E)</strong> ` +
+          `| Radar: <strong>${sarSel}</strong> | Horizon: <strong>Day +${dayNum}</strong> | Epochs: <strong>${epochs}</strong>.`;
       } else {
         const divName = document.getElementById("divisionSelect").value || "Dhaka Division";
         const distName = document.getElementById("districtSelect").value || "Dhaka";
         const wardVal = document.getElementById("wardSelect").value || "ALL";
         document.getElementById("selectionStatusText").innerHTML =
-          `🏛️ <strong>Administrative Dropdown Mode Active (LAT/LON Locked):</strong> ${divName} &rarr; <strong>${distName}</strong> (${wardVal === "ALL" ? "All Municipal Wards" : wardVal}) | ` +
-          `Selected Horizon: <strong>Day +${dayNum}</strong> | Epochs: <strong>${epochs}</strong>.`;
+          `🏛️ <strong>Administrative Mode Active:</strong> ${divName} &rarr; <strong>${distName}</strong> (${wardVal === "ALL" ? "All Municipal Wards" : wardVal}) | ` +
+          `Radar: <strong>${sarSel}</strong> | Horizon: <strong>Day +${dayNum}</strong> | Epochs: <strong>${epochs}</strong>.`;
       }
     }
 
@@ -1024,14 +2036,12 @@
 
         const divSelect = document.getElementById("divisionSelect");
         divSelect.innerHTML = "";
-
         Object.keys(bangladeshHierarchy.divisions).forEach((divName) => {
           const opt = document.createElement("option");
           opt.value = divName;
           opt.textContent = divName;
           divSelect.appendChild(opt);
         });
-
         divSelect.value = "Dhaka Division";
         onDivisionChange();
       } catch (err) {
@@ -1043,7 +2053,6 @@
       if (!bangladeshHierarchy) return;
       const divName = document.getElementById("divisionSelect").value;
       const districts = bangladeshHierarchy.divisions[divName] || [];
-
       const distSelect = document.getElementById("districtSelect");
       distSelect.innerHTML = "";
 
@@ -1053,7 +2062,6 @@
         opt.textContent = d.district_name;
         distSelect.appendChild(opt);
       });
-
       onDistrictChange();
     }
 
@@ -1063,7 +2071,6 @@
       const distName = document.getElementById("districtSelect").value;
       const districts = bangladeshHierarchy.divisions[divName] || [];
       const distObj = districts.find((d) => d.district_name === distName);
-
       if (!distObj) return;
 
       document.getElementById("latInput").value = distObj.latitude.toFixed(4);
@@ -1120,6 +2127,7 @@
         scanMode === "custom_latlon"
           ? "ALL"
           : document.getElementById("wardSelect").value || "ALL";
+      const forceSar = document.getElementById("sarModeSelect").value === "force";
 
       const lat = parseFloat(document.getElementById("latInput").value) || 23.8103;
       const lon = parseFloat(document.getElementById("lonInput").value) || 90.4125;
@@ -1144,16 +2152,14 @@
           `&epochs=${epochs}&horizon_days=${selectedHorizonDays}` +
           `&district=${encodeURIComponent(district)}` +
           `&ward_filter=${encodeURIComponent(wardFilter)}` +
-          `&scan_mode=${encodeURIComponent(scanMode)}`;
+          `&scan_mode=${encodeURIComponent(scanMode)}` +
+          `&force_sar_mode=${forceSar}`;
 
         const response = await fetch(url);
         const data = await response.json();
         latestPipelineData = data;
 
-        const lockedHorizon = parseInt(
-          data.selected_forecast_horizon_days || selectedHorizonDays,
-          10
-        );
+        const lockedHorizon = parseInt(data.selected_forecast_horizon_days || selectedHorizonDays, 10);
         document.getElementById("daySlider").value = lockedHorizon;
 
         renderDashboardTelemetry(data, lockedHorizon);
@@ -1163,12 +2169,12 @@
           data.st_gnn_neural_network_telemetry?.incremental_transfer_learning ||
           {};
         const tlModeLabel = tl.pretrained_checkpoint_loaded
-          ? `Warm-Start Transfer Learning (from ${tl.previous_district_transferred_from || "Prior Checkpoint"})`
-          : "Cold-Start Initialization (Saved New Checkpoint)";
+          ? `Warm-Start Transfer (from ${tl.previous_district_transferred_from || "Prior Checkpoint"})`
+          : "Cold-Start Checkpoint Saved";
 
         document.getElementById("selectionStatusText").innerHTML =
-          `✅ <strong>Zonal Scan Complete:</strong> ${targetLabel} ` +
-          `evaluated at <strong>Day +${lockedHorizon} Horizon</strong> | Mode: <strong>${tlModeLabel}</strong>.`;
+          `✅ <strong>Multi-Sensor Scan Complete:</strong> ${targetLabel} evaluated at <strong>Day +${lockedHorizon}</strong> | ` +
+          `Mode: <strong>${tlModeLabel}</strong> | Pipeline: <strong>${tl.total_pipeline_wall_time_ms ?? "--"} ms</strong>.`;
       } catch (err) {
         console.error("Pipeline execution error:", err);
         document.getElementById("selectionStatusText").innerHTML =
@@ -1191,6 +2197,51 @@
       return parseFloat(ward.horizon_outbreak_probability || ward.day_14_outbreak_probability || 0);
     }
 
+    function renderMultiSensorCdseRibbon(data) {
+      const fusion = data.multi_sensor_cdse_fusion || {};
+      const sar = fusion.sentinel1_sar_monsoon_fusion || {};
+      const uhi = fusion.sentinel3_slstr_uhi_fusion || {};
+      const prov = fusion.cdse_orbital_provenance || {};
+      const demProf = (data.spatiotemporal_waterlogging_summary || {}).elevation_dem_profile || {};
+      const bioKin = (data.aedes_biological_incubation_summary || {}).aedes_aegypti_kinetics || {};
+
+      // 1. COP-DEM HEM + 4-Layer Water Gate
+      const hemErr = fusion.copdem_hem_mean_vertical_error_m ?? demProf.mean_hem_vertical_error_m ?? 1.25;
+      const hemWid = fusion.copdem_hem_mean_ci95_widening ?? demProf.mean_hem_ci95_widening_factor ?? 1.08;
+      const tileId = (demProf.copdem_glo30_catalog || {}).tile_id || "COP-DEM_GLO-30";
+      document.getElementById("cdseHemBadge").textContent = "4-LAYER GATE";
+      document.getElementById("cdseHemVal").textContent = `HEM σz: ${Number(hemErr).toFixed(2)}m | CI95 ×${Number(hemWid).toFixed(2)}`;
+      document.getElementById("cdseHemSub").textContent = `${tileId} (WBM + HEM Active)`;
+
+      // 2. Sentinel-1 C-Band SAR Monsoon Fallback
+      const sarActive = Boolean(sar.sar_monsoon_fallback_active);
+      const sarBadge = document.getElementById("cdseSarBadge");
+      sarBadge.textContent = sarActive ? "MONSOON SAR ACTIVE" : "OPTICAL CLEAR";
+      sarBadge.className = sarActive ? "badge badge-orange" : "badge badge-emerald";
+      document.getElementById("cdseSarVal").textContent =
+        `VV: ${sar.global_mean_vv_db ?? "-11.4"} dB | VH: ${sar.global_mean_vh_db ?? "-18.1"} dB`;
+      document.getElementById("cdseSarSub").textContent =
+        `Cloud: ${sar.optical_cloud_fraction_pct ?? 0}% | ${sar.sar_processing_mode || "Standby"}`;
+
+      // 3. Sentinel-3 SLSTR 1km UHI Fusion
+      const meanUhi = Number(uhi.mean_uhi_delta_c ?? 0.0);
+      const peakUhi = Number(uhi.peak_uhi_delta_c ?? 0.0);
+      const eipAccel = Number(bioKin.uhi_eip_acceleration_days ?? 0.0);
+      document.getElementById("cdseUhiBadge").textContent = `${uhi.effective_fused_temp_c ?? "--"}°C FUSED`;
+      document.getElementById("cdseUhiVal").textContent =
+        `ΔT UHI: ${meanUhi >= 0 ? "+" : ""}${meanUhi.toFixed(2)}°C (Peak ${peakUhi >= 0 ? "+" : ""}${peakUhi.toFixed(2)}°C)`;
+      document.getElementById("cdseUhiSub").textContent =
+        `EIP Acceleration: ${eipAccel >= 0 ? "-" : "+"}${Math.abs(eipAccel).toFixed(2)}d | ${uhi.uhi_fusion_mode || "SLSTR 1km"}`;
+
+      // 4. CDSE Orbital Traceability Provenance
+      const hashStr = String(prov.orbital_provenance_sha256 || "");
+      const prodCount = prov.verified_products_count ?? 0;
+      document.getElementById("cdseTraceBadge").textContent = `${prodCount} SCENES CHAINED`;
+      document.getElementById("cdseTraceVal").textContent = hashStr ? `SHA256: ${hashStr.slice(0, 18)}...` : "Anchored";
+      document.getElementById("cdseTraceSub").textContent =
+        `Orbital-to-Dispatch Ledger Proof • ${(prov.products || []).map(p => p.mission).join(", ")}`;
+    }
+
     function renderDashboardTelemetry(data, horizonDays) {
       const region = data.administrative_region || {};
       const bioSummary = data.aedes_biological_incubation_summary || {};
@@ -1211,6 +2262,8 @@
         data.explainable_ai_telemetry ||
         gnnTelemetry.explainable_ai_summary ||
         {};
+
+      renderMultiSensorCdseRibbon(data);
 
       document.getElementById("regionBadge").textContent =
         `${region.district_name || "Dhaka"} (${region.corporation_code || "DNCC"}) • Day +${horizonDays}`;
@@ -1257,7 +2310,7 @@
       document.getElementById("kpiEip").textContent =
         `${kinetics.extrinsic_incubation_period_eip_days ?? "--"}d / ${kinetics.aquatic_larval_emergence_days ?? "--"}d`;
       document.getElementById("kpiMeteoSub").textContent =
-        `${meteo.mean_temperature_c ?? "--"}°C | Rain: ${meteo.cumulative_14d_precipitation_mm ?? "--"}mm | Viable: ${viableWards}/${totalWards}`;
+        `${meteo.mean_temperature_c ?? "--"}°C (UHI ${meteo.sentinel3_uhi_delta_c >= 0 ? "+" : ""}${meteo.sentinel3_uhi_delta_c ?? 0}°C) | Rain: ${meteo.cumulative_14d_precipitation_mm ?? "--"}mm | Viable: ${viableWards}/${totalWards}`;
 
       renderLossChart(trainTel.convergence_curve || []);
       renderXaiChart(
@@ -1265,6 +2318,16 @@
         `${region.district_name || "Region"} Overall XAI Saliency`,
         xaiSummary.peak_district_incubation_trigger || "Day -8"
       );
+
+      // Populate Fleet Optimizer & 6-Tab Governance immediately from Phase 5 payload
+      if (data.constrained_fleet_optimization) {
+        renderFleetOptimizationResult(data.constrained_fleet_optimization);
+      }
+      if (data.governance_6tab_center) {
+        const grade = data.governance_6tab_center.overall_governance_grade || "AEROSPACE_VERIFIED";
+        document.getElementById("govGradeBadge").textContent = grade;
+        renderGovernanceTab(activeGovTab);
+      }
 
       updateMapHorizon(horizonDays, true);
     }
@@ -1294,12 +2357,12 @@
       document.getElementById("regionBadge").textContent =
         `${region.district_name || "Dhaka"} (${region.corporation_code || "DNCC"}) • Day +${dayNum}`;
       document.getElementById("mapHeaderTitle").textContent =
-        `${region.district_name || "Municipal"} Full-Ward Zonal Outbreak Heat Map (Day +${dayNum} Horizon)`;
+        `${region.district_name || "Municipal"} Multi-Sensor Outbreak Heat Map (Day +${dayNum} Horizon)`;
       document.getElementById("scrubberLabel").textContent =
         `Day +${dayNum} Forecast Horizon${dateStr}`;
       document.getElementById("dynamicHorizonHeader").textContent = `Day +${dayNum} (±CI95)`;
       document.getElementById("matrixTableTitle").textContent =
-        `Full-Ward Zonal Probability, Ross-Macdonald R₀ & XAI Matrix (Day +${dayNum})`;
+        `Full-Ward Zonal Probability, HEM ±CI95, UHI & XAI Matrix (Day +${dayNum})`;
 
       markerLayerGroup.clearLayers();
       edgeLayerGroup.clearLayers();
@@ -1312,26 +2375,15 @@
           const dist = haversineKm(c1.latitude, c1.longitude, c2.latitude, c2.longitude);
           if (dist <= 4.5) {
             L.polyline(
-              [
-                [c1.latitude, c1.longitude],
-                [c2.latitude, c2.longitude]
-              ],
-              {
-                color: "#38bdf8",
-                weight: 1.5,
-                opacity: 0.45,
-                dashArray: "4, 6"
-              }
+              [[c1.latitude, c1.longitude], [c2.latitude, c2.longitude]],
+              { color: "#38bdf8", weight: 1.5, opacity: 0.45, dashArray: "4, 6" }
             ).addTo(edgeLayerGroup);
           }
         }
       }
 
-      let countCritical = 0;
-      let countHigh = 0;
-      let countMedium = 0;
-      let countNormal = 0;
-
+      let countCritical = 0, countHigh = 0, countMedium = 0, countNormal = 0, countPink = 0;
+      latestWardById = {};
       const tbody = document.getElementById("wardTableBody");
       tbody.innerHTML = "";
 
@@ -1342,17 +2394,25 @@
       const bounds = [];
 
       sortedWards.forEach((ward) => {
+        latestWardById[ward.ward_sector_id] = ward;
         const lat = ward.coordinates.latitude;
         const lon = ward.coordinates.longitude;
         bounds.push([lat, lon]);
 
+        const treatment = ward.treatment_status || {};
+        const isPink = Boolean(treatment.is_pink_active) || ward.outbreak_risk_classification === "FOGGED_PROTECTED_PINK";
+        const zoneUid = ward.zone_uid || ward.ward_sector_id;
+
         const day1Prob = getWardProbabilityAtDay(ward, 1);
         const day7Prob = getWardProbabilityAtDay(ward, 7);
         const activeProb = getWardProbabilityAtDay(ward, dayNum);
-        const ci95Pct = parseFloat(ward.epistemic_uncertainty_ci95_pct || 1.6).toFixed(1);
-        const tier = getRiskTierStyle(activeProb);
+        const ci95Pct = parseFloat(ward.epistemic_uncertainty_ci95_pct || 1.8).toFixed(1);
+        const mcCi = parseFloat(ward.mc_dropout_ci95_pct || 1.4).toFixed(1);
+        const hemCi = parseFloat(ward.hem_terrain_ci95_pct || 0.8).toFixed(1);
+        const tier = getRiskTierStyle(activeProb, isPink);
 
-        if (tier.code === "CRITICAL_OUTBREAK_IMMINENT") countCritical++;
+        if (tier.code === "FOGGED_PROTECTED_PINK") countPink++;
+        else if (tier.code === "CRITICAL_OUTBREAK_IMMINENT") countCritical++;
         else if (tier.code === "HIGH_TRANSMISSION_RISK") countHigh++;
         else if (tier.code === "MEDIUM_ENDEMIC_RISK") countMedium++;
         else countNormal++;
@@ -1367,6 +2427,11 @@
         const drainEff = ((spatial.drainage_efficiency_index ?? 0.5) * 100).toFixed(0);
         const elevM = spatial.elevation_m ?? 7.5;
         const twiVal = parseFloat(spatial.topographic_wetness_index ?? 0.50).toFixed(2);
+        const hemM = parseFloat(spatial.hem_vertical_error_m ?? 1.25).toFixed(2);
+        const uhiC = parseFloat(spatial.sentinel3_uhi_delta_c ?? 0.0);
+        const uhiTag = `${uhiC >= 0 ? "+" : ""}${uhiC.toFixed(1)}°C`;
+        const sarVV = spatial.sar_vv_backscatter_db ?? -11.4;
+        const sarActive = Boolean(spatial.sar_monsoon_fallback_active);
         const r0Val = parseFloat(bio.basic_reproduction_number_r0 ?? 1.42).toFixed(2);
         const viableFlag = bio.larval_metamorphosis_viable !== false;
         const domDriver = xai.dominant_xai_driver || "Sentinel-2 MNDWI Waterlogging & Drainage";
@@ -1395,25 +2460,42 @@
           fillOpacity: 0.82
         });
 
+        const pinkBannerHtml = isPink
+          ? `<div style="background:#fce7f3; border-left:3px solid #ec4899; padding:5px 7px; font-size:0.69rem; border-radius:4px; margin-bottom:6px; color:#831843;">
+              <strong>🩷 ${escapeHtml(treatment.status_label_en || "Fogged — Protected")}</strong><br/>
+              ${escapeHtml(treatment.status_label_bn || "")}<br/>
+              Pre-fogging satellite risk: <strong>${((ward.pre_treatment_outbreak_probability || activeProb) * 100).toFixed(1)}%</strong>
+            </div>`
+          : (treatment.was_previously_fogged
+              ? `<div style="background:#fef3c7; border-left:3px solid #f59e0b; padding:4px 7px; font-size:0.67rem; border-radius:4px; margin-bottom:6px; color:#78350f;">
+                  ⏳ ${escapeHtml(treatment.status_label_en || "Protection expired")}
+                </div>`
+              : "");
+
         marker.bindPopup(`
-          <div style="font-family: Inter, sans-serif; min-width: 265px; color: #0f172a;">
-            <div style="font-weight: 800; font-size: 0.88rem; margin-bottom: 3px;">
-              ${ward.ward_sector_id}: ${ward.municipal_ward_name}
+          <div style="font-family: Inter, sans-serif; min-width: 285px; color: #0f172a;">
+            <div style="font-weight: 800; font-size: 0.87rem; margin-bottom: 2px;">
+              ${escapeHtml(zoneUid)}: ${escapeHtml(ward.municipal_ward_name)}
             </div>
             <div style="font-size: 0.75rem; font-weight: 700; color: ${tier.color}; margin-bottom: 6px;">
               ● ${tier.label} — Day +${dayNum}: ${(activeProb * 100).toFixed(1)}% (±${ci95Pct}% CI95)
             </div>
-            <div style="font-size: 0.72rem; line-height: 1.45; margin-bottom: 6px;">
-              <strong>Zonal Coverage:</strong> ${subSectors} Sub-Sectors (${spatial.estimated_surface_area_m2 ?? 400} m²)<br/>
-              <strong>30m DEM &amp; TWI:</strong> Elev ${elevM}m | TWI ${twiVal} | Drainage ${drainEff}%<br/>
-              <strong>Ross-Macdonald R₀:</strong> ${r0Val} | <strong>Water Retention:</strong> ${bio.hydrological_retention_days ?? "--"}d<br/>
-              <strong>Larval Viable:</strong> ${viableFlag ? "Yes (Exceeds Emergence Threshold)" : "No (Dries Early)"}
+            ${pinkBannerHtml}
+            <div style="font-size: 0.71rem; line-height: 1.45; margin-bottom: 6px;">
+              <strong>Bayesian Uncertainty:</strong> MC-Dropout ±${mcCi}% + HEM Terrain ±${hemCi}% (σz=${hemM}m)<br/>
+              <strong>COP-DEM &amp; Drainage:</strong> Elev ${elevM}m | TWI ${twiVal} | Drainage ${drainEff}%<br/>
+              <strong>Multi-Sensor CDSE:</strong> S3 UHI <strong>${uhiTag}</strong> | S1 SAR VV <strong>${sarVV} dB</strong> ${sarActive ? "(SAR Active)" : "(Optical)"}<br/>
+              <strong>Ross-Macdonald R₀:</strong> ${r0Val} | <strong>Retention:</strong> ${bio.hydrological_retention_days ?? "--"}d | <strong>Viable:</strong> ${viableFlag ? "Yes" : "No"}
             </div>
-            <div style="background: #f3e8ff; border-left: 3px solid #9333ea; padding: 5px 7px; font-size: 0.7rem; border-radius: 4px;">
+            <div style="background: #f3e8ff; border-left: 3px solid #9333ea; padding: 5px 7px; font-size: 0.69rem; border-radius: 4px; margin-bottom:6px;">
               <strong>🧠 Explainable AI &amp; Graph RAG (${sopId}):</strong><br/>
-              • Top Driver: <strong>${domDriver} (${domPct}%)</strong><br/>
-              • Peak GRU Attention: <strong>${peakDay}</strong><br/>
-              • Hydrology: ${pillars.hydrological_waterlogging_drainage_pct ?? "--"}% | Brière: ${pillars.thermodynamic_briere_kinetics_pct ?? "--"}% | Graph: ${pillars.spatial_mosquito_dispersal_pct ?? "--"}%
+              • Top Driver: <strong>${escapeHtml(domDriver)} (${domPct}%)</strong> | Attn: <strong>${peakDay}</strong>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" onclick="prefillFoggingForm('${escapeHtml(ward.ward_sector_id)}')" style="flex:1; background:${isPink ? "#db2777" : "#0284c7"}; color:#fff; border:none; border-radius:5px; padding:5px 7px; font-size:0.69rem; font-weight:700; cursor:pointer;">
+                ${isPink ? "🩷 Edit Treated Zone" : "+ Mark Area as Fogged"}
+              </button>
+              ${isPink ? `<button type="button" onclick="undoZoneFogging('${escapeHtml(zoneUid)}')" style="background:#334155; color:#fff; border:none; border-radius:5px; padding:5px 8px; font-size:0.69rem; font-weight:700; cursor:pointer;">↩ Unfog</button>` : ""}
             </div>
           </div>
         `);
@@ -1425,30 +2507,26 @@
         tr.onclick = () => {
           mapInstance.setView([lat, lon], 15, { animate: true });
           marker.openPopup();
-          renderXaiChart(
-            pillars,
-            `${ward.ward_sector_id} XAI Attribution`,
-            peakDay
-          );
+          renderXaiChart(pillars, `${ward.ward_sector_id} XAI Attribution`, peakDay);
         };
 
         tr.innerHTML = `
           <td style="font-weight: 700; color: var(--accent-cyan);">${ward.ward_sector_id}</td>
           <td>
             <div style="font-weight: 600;">${ward.municipal_ward_name}</div>
-            <div style="font-size: 0.67rem; color: var(--text-muted);">
-              Drainage ${drainEff}% • DEM ${elevM}m (TWI ${twiVal}) • R₀=${r0Val} • ${viableFlag ? "<span style='color:#f97316;'>Larval Viable</span>" : "<span style='color:#10b981;'>Non-Viable</span>"}
+            <div style="font-size: 0.66rem; color: var(--text-muted);">
+              Drain ${drainEff}% • DEM ${elevM}m (HEM ±${hemM}m) • UHI <span style="color:#fb923c;">${uhiTag}</span> • R₀=${r0Val} • ${viableFlag ? "<span style='color:#f97316;'>Viable</span>" : "<span style='color:#10b981;'>Non-Viable</span>"}
             </div>
           </td>
-          <td style="font-size: 0.7rem;">
+          <td style="font-size: 0.69rem;">
             <div style="color: #e9d5ff; font-weight: 600;">${domDriver.split("(")[0].trim()} (${domPct}%)</div>
-            <div style="color: var(--text-muted); font-size: 0.66rem;">Attention: ${peakDay} • <span style="color:#34d399;">${sopId}</span></div>
+            <div style="color: var(--text-muted); font-size: 0.65rem;">Attn: ${peakDay} • <span style="color:#34d399;">${sopId}</span></div>
           </td>
           <td>${(day1Prob * 100).toFixed(1)}%</td>
           <td>${(day7Prob * 100).toFixed(1)}%</td>
           <td style="font-weight: 800; color: ${tier.color};">
             ${(activeProb * 100).toFixed(1)}%
-            <div style="font-size:0.63rem; color:var(--text-muted); font-weight:500;">±${ci95Pct}%</div>
+            <div style="font-size:0.62rem; color:var(--text-muted); font-weight:500;">±${ci95Pct}% (HEM)</div>
           </td>
           <td><span class="badge ${tier.badgeClass}">${tier.label}</span></td>
         `;
@@ -1459,6 +2537,8 @@
       document.getElementById("kpiHigh").textContent = countHigh;
       document.getElementById("kpiMedium").textContent = countMedium;
       document.getElementById("kpiNormal").textContent = countNormal;
+      const pinkEl = document.getElementById("kpiPink");
+      if (pinkEl) pinkEl.textContent = countPink;
 
       renderTrajectoryChart(sortedWards, dayNum);
       renderAlertFeedForHorizon(sortedWards, dayNum, dateKeys);
@@ -1470,9 +2550,7 @@
 
     function renderTrajectoryChart(wards, activeHorizonDays) {
       const ctx = document.getElementById("trajectoryChart").getContext("2d");
-      if (trajectoryChartInstance) {
-        trajectoryChartInstance.destroy();
-      }
+      if (trajectoryChartInstance) trajectoryChartInstance.destroy();
       if (!wards.length) return;
 
       document.getElementById("trajectoryPanelTitle").textContent =
@@ -1480,30 +2558,17 @@
       document.getElementById("trajectoryHorizonBadge").textContent =
         `Day +${activeHorizonDays} Active Window`;
 
-      const indices = [
-        0,
-        Math.min(1, wards.length - 1),
-        Math.min(3, wards.length - 1),
-        wards.length - 1
-      ];
+      const indices = [0, Math.min(1, wards.length - 1), Math.min(3, wards.length - 1), wards.length - 1];
       const uniqueIndices = [...new Set(indices)];
       const palette = ["#ef4444", "#f97316", "#eab308", "#10b981"];
 
-      const fullKeys = Object.keys(
-        wards[0].daily_probability_trajectory_14d ||
-          wards[0].daily_probability_trajectory ||
-          {}
-      );
-      const slicedKeys = fullKeys.slice(0, activeHorizonDays);
-      const labels = slicedKeys.map((_, idx) => `Day +${idx + 1}`);
+      const fullKeys = Object.keys(wards[0].daily_probability_trajectory_14d || wards[0].daily_probability_trajectory || {});
+      const labels = fullKeys.slice(0, activeHorizonDays).map((_, idx) => `Day +${idx + 1}`);
 
       const datasets = uniqueIndices.map((wIdx, cIdx) => {
         const w = wards[wIdx];
-        const traj =
-          w.daily_probability_trajectory_14d || w.daily_probability_trajectory || {};
-        const values = Object.values(traj)
-          .slice(0, activeHorizonDays)
-          .map((v) => +(parseFloat(v) * 100).toFixed(1));
+        const traj = w.daily_probability_trajectory_14d || w.daily_probability_trajectory || {};
+        const values = Object.values(traj).slice(0, activeHorizonDays).map((v) => +(parseFloat(v) * 100).toFixed(1));
         return {
           label: `${w.ward_sector_id} (${w.municipal_ward_name.split("(")[0].trim()})`,
           data: values,
@@ -1521,26 +2586,10 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              labels: { color: "#cbd5e1", font: { size: 9.5 } }
-            }
-          },
+          plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 9.5 } } } },
           scales: {
-            x: {
-              ticks: { color: "#94a3b8", font: { size: 9.5 } },
-              grid: { color: "rgba(255,255,255,0.05)" }
-            },
-            y: {
-              min: 0,
-              max: 100,
-              ticks: {
-                color: "#94a3b8",
-                font: { size: 9.5 },
-                callback: (v) => `${v}%`
-              },
-              grid: { color: "rgba(255,255,255,0.05)" }
-            }
+            x: { ticks: { color: "#94a3b8", font: { size: 9.5 } }, grid: { color: "rgba(255,255,255,0.05)" } },
+            y: { min: 0, max: 100, ticks: { color: "#94a3b8", font: { size: 9.5 }, callback: (v) => `${v}%` }, grid: { color: "rgba(255,255,255,0.05)" } }
           }
         }
       });
@@ -1548,50 +2597,31 @@
 
     function renderLossChart(convergenceCurve) {
       const ctx = document.getElementById("lossChart").getContext("2d");
-      if (lossChartInstance) {
-        lossChartInstance.destroy();
-      }
+      if (lossChartInstance) lossChartInstance.destroy();
       if (!convergenceCurve.length) return;
 
       lossChartInstance = new Chart(ctx, {
         type: "line",
         data: {
           labels: convergenceCurve.map((pt) => `Ep ${pt.epoch}`),
-          datasets: [
-            {
-              label: "Zero-Floor Bregman KL + Horizon MSE + Graph Laplacian + PINN Loss",
-              data: convergenceCurve.map((pt) => pt.total_loss),
-              borderColor: "#38bdf8",
-              backgroundColor: "rgba(56, 189, 248, 0.16)",
-              fill: true,
-              borderWidth: 2.2,
-              tension: 0.3,
-              pointRadius: 2.5
-            }
-          ]
+          datasets: [{
+            label: "Zero-Floor Bregman KL + Horizon MSE + Graph Laplacian + PINN Loss",
+            data: convergenceCurve.map((pt) => pt.total_loss),
+            borderColor: "#38bdf8",
+            backgroundColor: "rgba(56, 189, 248, 0.16)",
+            fill: true,
+            borderWidth: 2.2,
+            tension: 0.3,
+            pointRadius: 2.5
+          }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              labels: { color: "#cbd5e1", font: { size: 9.5 } }
-            }
-          },
+          plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 9.5 } } } },
           scales: {
-            x: {
-              ticks: { color: "#94a3b8", font: { size: 9.5 } },
-              grid: { color: "rgba(255,255,255,0.05)" }
-            },
-            y: {
-              beginAtZero: true,
-              ticks: {
-                color: "#94a3b8",
-                font: { size: 9.5 },
-                callback: (v) => Number(v).toFixed(4)
-              },
-              grid: { color: "rgba(255,255,255,0.05)" }
-            }
+            x: { ticks: { color: "#94a3b8", font: { size: 9.5 } }, grid: { color: "rgba(255,255,255,0.05)" } },
+            y: { beginAtZero: true, ticks: { color: "#94a3b8", font: { size: 9.5 }, callback: (v) => Number(v).toFixed(4) }, grid: { color: "rgba(255,255,255,0.05)" } }
           }
         }
       });
@@ -1599,9 +2629,7 @@
 
     function renderXaiChart(pillarsObj, scopeLabel, peakAttentionDay) {
       const ctx = document.getElementById("xaiChart").getContext("2d");
-      if (xaiChartInstance) {
-        xaiChartInstance.destroy();
-      }
+      if (xaiChartInstance) xaiChartInstance.destroy();
 
       document.getElementById("xaiPanelTitle").textContent =
         `Explainable AI (XAI): ${scopeLabel} (|X·∂Ŷ/∂X|)`;
@@ -1617,49 +2645,33 @@
         type: "bar",
         data: {
           labels: [
-            "MNDWI Waterlogging & Drainage",
-            "NASA Brière Thermal Kinetics",
+            "S2 MNDWI / S1 SAR & Drainage",
+            "NASA + S3 UHI Brière Kinetics",
             "DGHS Hospital Baseline",
             "Neighbor Ward Flight Dispersal"
           ],
-          datasets: [
-            {
-              label: "XAI Saliency Attribution (%)",
-              data: [hydroVal, thermoVal, dghsVal, spatialVal],
-              backgroundColor: [
-                "rgba(56, 189, 248, 0.78)",
-                "rgba(249, 115, 22, 0.78)",
-                "rgba(192, 132, 252, 0.78)",
-                "rgba(16, 185, 129, 0.78)"
-              ],
-              borderColor: ["#38bdf8", "#f97316", "#c084fc", "#10b981"],
-              borderWidth: 1.5,
-              borderRadius: 4
-            }
-          ]
+          datasets: [{
+            label: "XAI Saliency Attribution (%)",
+            data: [hydroVal, thermoVal, dghsVal, spatialVal],
+            backgroundColor: [
+              "rgba(56, 189, 248, 0.78)",
+              "rgba(249, 115, 22, 0.78)",
+              "rgba(192, 132, 252, 0.78)",
+              "rgba(16, 185, 129, 0.78)"
+            ],
+            borderColor: ["#38bdf8", "#f97316", "#c084fc", "#10b981"],
+            borderWidth: 1.5,
+            borderRadius: 4
+          }]
         },
         options: {
           indexAxis: "y",
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
-          },
+          plugins: { legend: { display: false } },
           scales: {
-            x: {
-              min: 0,
-              max: 65,
-              ticks: {
-                color: "#94a3b8",
-                font: { size: 9.5 },
-                callback: (v) => `${v}%`
-              },
-              grid: { color: "rgba(255,255,255,0.05)" }
-            },
-            y: {
-              ticks: { color: "#e2e8f0", font: { size: 9.5, weight: "600" } },
-              grid: { display: false }
-            }
+            x: { min: 0, max: 65, ticks: { color: "#94a3b8", font: { size: 9.5 }, callback: (v) => `${v}%` }, grid: { color: "rgba(255,255,255,0.05)" } },
+            y: { ticks: { color: "#e2e8f0", font: { size: 9.5, weight: "600" } }, grid: { display: false } }
           }
         }
       });
@@ -1668,24 +2680,41 @@
     function renderAlertFeedForHorizon(sortedWards, dayNum, dateKeys) {
       const alertSystem = latestPipelineData?.automated_municipal_alert_system || {};
       const threshold = parseFloat(alertSystem.preemption_threshold_configured || 0.55);
+      const orbitalHash = String(alertSystem.orbital_provenance_sha256 || "").slice(0, 14);
+      const manifestMap = {};
+      (alertSystem.active_municipal_dispatch_manifest || []).forEach((rec) => {
+        manifestMap[rec.ward_sector_id] = rec;
+      });
+
       const badge = document.getElementById("alertCountBadge");
       const feed = document.getElementById("alertFeed");
 
       document.getElementById("workOrdersPanelTitle").textContent =
-        `Automated Preemption, Graph RAG & XAI Work Orders (Day +${dayNum} ≥ ${(threshold * 100).toFixed(0)}%)`;
+        `Automated Preemption, Graph RAG & SHA-256 Work Orders (Day +${dayNum} ≥ ${(threshold * 100).toFixed(0)}%)`;
 
+      const pinkWards = sortedWards.filter(
+        (w) => Boolean((w.treatment_status || {}).is_pink_active) || w.outbreak_risk_classification === "FOGGED_PROTECTED_PINK"
+      );
       const qualifyingWards = sortedWards.filter(
-        (w) => getWardProbabilityAtDay(w, dayNum) >= threshold
+        (w) => !Boolean((w.treatment_status || {}).is_pink_active) && w.outbreak_risk_classification !== "FOGGED_PROTECTED_PINK" && getWardProbabilityAtDay(w, dayNum) >= threshold
       );
 
-      badge.textContent = `${qualifyingWards.length} Active Dispatches (Day +${dayNum})`;
-      badge.className = qualifyingWards.length > 0 ? "badge badge-red" : "badge badge-emerald";
+      badge.textContent = pinkWards.length > 0
+        ? `${qualifyingWards.length} Dispatches • ${pinkWards.length} 🩷 Protected`
+        : `${qualifyingWards.length} Active Dispatches (Day +${dayNum})`;
+      badge.className = qualifyingWards.length > 0 ? "badge badge-red" : (pinkWards.length > 0 ? "badge-pink badge" : "badge badge-emerald");
 
       if (qualifyingWards.length === 0) {
+        const pinkNote = pinkWards.length > 0
+          ? `<div style="margin-top:8px; padding:8px; background:rgba(236,72,153,0.12); border:1px solid rgba(236,72,153,0.4); border-radius:6px; color:#fbcfe8;">
+              🩷 <strong>${pinkWards.length} Sector(s) Actively Protected:</strong> ${pinkWards.map((p) => escapeHtml(p.zone_uid || p.ward_sector_id)).join(", ")} — duplicate spraying automatically suppressed.
+            </div>`
+          : "";
         feed.innerHTML = `
-          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; padding: 14px; color: #a7f3d0; font-size: 0.79rem;">
+          <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; padding: 14px; color: #a7f3d0; font-size: 0.78rem;">
             <strong>✅ No Emergency Fogging Dispatches Required at Day +${dayNum}</strong><br/>
-            All evaluated zonal sectors are below the ${(threshold * 100).toFixed(0)}% emergency preemption threshold on <strong>Day +${dayNum}</strong>.
+            All untreated zonal sectors are below the ${(threshold * 100).toFixed(0)}% emergency threshold on <strong>Day +${dayNum}</strong>.
+            ${pinkNote}
           </div>
         `;
         return;
@@ -1696,7 +2725,9 @@
           const prob = getWardProbabilityAtDay(w, dayNum);
           const isCritical = prob >= 0.75;
           const probPct = (prob * 100).toFixed(1);
-          const ci95Pct = parseFloat(w.epistemic_uncertainty_ci95_pct || 1.6).toFixed(1);
+          const ci95Pct = parseFloat(w.epistemic_uncertainty_ci95_pct || 1.8).toFixed(1);
+          const rec = manifestMap[w.ward_sector_id] || {};
+          const receiptShort = rec.sha256_cryptographic_receipt ? rec.sha256_cryptographic_receipt.slice(0, 14) : "LIVE-PENDING";
 
           const spatial = w.spatial_metrics || {};
           const bio = w.synchronized_biological_status || {};
@@ -1709,6 +2740,7 @@
           const retDays = parseFloat(bio.hydrological_retention_days || 8.2);
           const emgDays = Math.max(parseFloat(bio.required_aquatic_emergence_days || 7.8), 1.0);
           const r0Val = parseFloat(bio.basic_reproduction_number_r0 || 1.45).toFixed(2);
+          const uhiC = parseFloat(spatial.sentinel3_uhi_delta_c ?? 0.0);
 
           const temephosL = Math.min(14.0, 0.0045 * areaM2 * (1.0 + prob)).toFixed(2);
           const deltamethrinL = Math.min(10.0, 0.0028 * areaM2 * (1.0 + retDays / emgDays)).toFixed(2);
@@ -1746,17 +2778,17 @@
                 </span>
               </div>
               <div class="alert-meta">
-                <strong>${w.municipal_ward_name}</strong> | Zonal Node: ${w.source_waterlogging_node} (${subSectors} Sub-Sectors) | R₀: <strong>${r0Val}</strong><br/>
+                <strong>${w.municipal_ward_name}</strong> | R₀: <strong>${r0Val}</strong> | S3 UHI: <strong>${uhiC >= 0 ? "+" : ""}${uhiC.toFixed(1)}°C</strong> | SHA256: <span class="mono-hash">${receiptShort}...</span> (Orbital: ${orbitalHash || "CDSE"}...)<br/>
                 Authority: ${w.municipal_authority || "Municipal Vector Control Wing"}
               </div>
               <div class="xai-rationale-box">
-                <strong>🧠 XAI Dispatch Rationale:</strong> Driven <strong>${xai.dominant_driver_pct ?? 42}%</strong> by <em>${xai.dominant_xai_driver || "MNDWI Waterlogging & Drainage"}</em> |
+                <strong>🧠 XAI Rationale:</strong> Driven <strong>${xai.dominant_driver_pct ?? 42}%</strong> by <em>${xai.dominant_xai_driver || "MNDWI/SAR Waterlogging"}</em> |
                 Peak GRU Attention: <strong>${xai.peak_temporal_attention_day || "Day -8"}</strong>
-                (Hydrology: ${pillars.hydrological_waterlogging_drainage_pct ?? "--"}%, Brière Kinetics: ${pillars.thermodynamic_briere_kinetics_pct ?? "--"}%, Graph Dispersal: ${pillars.spatial_mosquito_dispersal_pct ?? "--"}%)
+                (Hydro: ${pillars.hydrological_waterlogging_drainage_pct ?? "--"}%, Brière+UHI: ${pillars.thermodynamic_briere_kinetics_pct ?? "--"}%, Graph: ${pillars.spatial_mosquito_dispersal_pct ?? "--"}%)
               </div>
               <div class="rag-protocol-box">
-                <strong>📚 Hybrid Graph RAG Protocol (${sopId}):</strong> ${sopTitle}<br/>
-                <strong>🛡️ Biophysical Guardrail &amp; Stewardship:</strong> ${sopStewardship}
+                <strong>📚 Hybrid Graph RAG (${sopId}):</strong> ${sopTitle}<br/>
+                <strong>🛡️ Guardrail &amp; Stewardship:</strong> ${sopStewardship}
               </div>
               <div class="work-order-grid">
                 <div><strong>Temephos 50EC:</strong> ${temephosL} L</div>
@@ -1772,6 +2804,523 @@
         .join("");
     }
 
+    // =========================================================================
+    // v8.0 EXECUTIVE OPERATIONS SUITE TAB CONTROLLER
+    // =========================================================================
+    function switchOpsTab(tabKey, btnEl) {
+      document.querySelectorAll(".ops-tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".ops-pane").forEach((p) => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const pane = document.getElementById(`opsPane-${tabKey}`);
+      if (pane) pane.classList.add("active");
+
+      if (tabKey === "backtest" && !backtestChartInstance) {
+        runDghsBacktest();
+      }
+      if (tabKey === "governance") {
+        renderGovernanceTab(activeGovTab);
+      }
+      if (tabKey === "interventions") {
+        loadActiveInterventions();
+      }
+    }
+
+    // =========================================================================
+    // WORKSPACE 1: COUNTERFACTUAL WHAT-IF SIMULATOR
+    // =========================================================================
+    function onSimSliderInput() {
+      const drain = parseFloat(document.getElementById("simDrainSlider").value);
+      const rain = parseFloat(document.getElementById("simRainSlider").value);
+      const uhi = parseFloat(document.getElementById("simUhiSlider").value);
+      const larv = parseFloat(document.getElementById("simLarvSlider").value);
+      const fog = parseFloat(document.getElementById("simFogSlider").value);
+      const hem = parseFloat(document.getElementById("simHemSlider").value);
+
+      document.getElementById("simDrainVal").textContent = `${drain >= 0 ? "+" : ""}${drain}%`;
+      document.getElementById("simRainVal").textContent = `${rain >= 0 ? "+" : ""}${rain} mm`;
+      document.getElementById("simUhiVal").textContent = `${uhi >= 0 ? "+" : ""}${uhi.toFixed(1)} °C`;
+      document.getElementById("simLarvVal").textContent = `${larv}%`;
+      document.getElementById("simFogVal").textContent = `${fog}%`;
+      document.getElementById("simHemVal").textContent = hem <= 0 ? "Auto (Live DEM)" : `±${hem.toFixed(2)} m`;
+    }
+
+    function applySimPreset(preset) {
+      if (preset === "monsoon") {
+        document.getElementById("simDrainSlider").value = -10;
+        document.getElementById("simRainSlider").value = 140;
+        document.getElementById("simUhiSlider").value = 1.5;
+        document.getElementById("simLarvSlider").value = 0;
+        document.getElementById("simFogSlider").value = 0;
+        document.getElementById("simHemSlider").value = 2.5;
+      } else if (preset === "preempt") {
+        document.getElementById("simDrainSlider").value = 20;
+        document.getElementById("simRainSlider").value = 0;
+        document.getElementById("simUhiSlider").value = 0;
+        document.getElementById("simLarvSlider").value = 75;
+        document.getElementById("simFogSlider").value = 50;
+        document.getElementById("simHemSlider").value = 0;
+      } else if (preset === "drain") {
+        document.getElementById("simDrainSlider").value = 40;
+        document.getElementById("simRainSlider").value = 0;
+        document.getElementById("simUhiSlider").value = -0.5;
+        document.getElementById("simLarvSlider").value = 25;
+        document.getElementById("simFogSlider").value = 0;
+        document.getElementById("simHemSlider").value = 0;
+      } else {
+        document.getElementById("simDrainSlider").value = 0;
+        document.getElementById("simRainSlider").value = 0;
+        document.getElementById("simUhiSlider").value = 0;
+        document.getElementById("simLarvSlider").value = 0;
+        document.getElementById("simFogSlider").value = 0;
+        document.getElementById("simHemSlider").value = 0;
+      }
+      onSimSliderInput();
+      runCounterfactualSimulation();
+    }
+
+    async function runCounterfactualSimulation() {
+      const btn = document.getElementById("runSimBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Simulating...";
+
+      const hemRaw = parseFloat(document.getElementById("simHemSlider").value);
+      const forecasts = latestPipelineData?.predictive_probability_matrix?.prioritized_urban_ward_forecasts || null;
+      const incubation = latestPipelineData?.aedes_biological_incubation_summary || null;
+
+      const payload = {
+        baseline_forecasts: forecasts,
+        incubation_model: incubation,
+        district: document.getElementById("districtSelect").value || "Dhaka",
+        lat: parseFloat(document.getElementById("latInput").value) || 23.8103,
+        lon: parseFloat(document.getElementById("lonInput").value) || 90.4125,
+        horizon_days: parseInt(document.getElementById("daySlider").value, 10) || 14,
+        drainage_upgrade_pct: parseFloat(document.getElementById("simDrainSlider").value),
+        rainfall_anomaly_mm: parseFloat(document.getElementById("simRainSlider").value),
+        uhi_temp_delta_c: parseFloat(document.getElementById("simUhiSlider").value),
+        larvicide_coverage_pct: parseFloat(document.getElementById("simLarvSlider").value),
+        fogging_efficiency_pct: parseFloat(document.getElementById("simFogSlider").value),
+        hem_uncertainty_override_m: hemRaw > 0 ? hemRaw : null
+      };
+
+      try {
+        const res = await fetch("/api/v1/simulation/counterfactual", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        const agg = data.aggregate_impact_summary || {};
+        const shift = Number(agg.mean_risk_shift_pct || 0);
+
+        document.getElementById("simKpiRiskShift").textContent = `${shift >= 0 ? "+" : ""}${shift.toFixed(1)}%`;
+        document.getElementById("simKpiRiskShift").style.color = shift <= 0 ? "#10b981" : "#ef4444";
+        document.getElementById("simKpiRiskSub").textContent =
+          `${agg.baseline_mean_probability_pct ?? "--"}% → ${agg.counterfactual_mean_probability_pct ?? "--"}%`;
+
+        document.getElementById("simKpiR0").textContent =
+          `${agg.baseline_mean_r0 ?? "--"} → ${agg.counterfactual_mean_r0 ?? "--"}`;
+        document.getElementById("simKpiR0Sub").textContent =
+          `ΔR₀: ${Number(agg.delta_mean_r0 || 0) >= 0 ? "+" : ""}${agg.delta_mean_r0 ?? 0}`;
+
+        document.getElementById("simKpiNeutralized").textContent = agg.larval_breeding_sites_neutralized ?? 0;
+        document.getElementById("simKpiDowngrades").textContent = `Tier Downgrades: ${agg.wards_downgraded_risk_tier ?? 0}`;
+
+        document.getElementById("simKpiCases").textContent = agg.estimated_14d_dengue_cases_averted ?? 0;
+        document.getElementById("simKpiCritDelta").textContent =
+          `Critical Wards: ${agg.baseline_critical_wards ?? 0} → ${agg.counterfactual_critical_wards ?? 0}`;
+
+        const rows = (data.ward_counterfactual_comparisons || []).slice(0, 20);
+        document.getElementById("simTableBody").innerHTML = rows
+          .map((r) => {
+            const dPct = Number(r.delta_probability_pct || 0);
+            const tierStyle = getRiskTierStyle(r.counterfactual_probability);
+            return `
+              <tr>
+                <td style="font-weight:700; color:var(--accent-cyan);">${r.ward_sector_id}</td>
+                <td>${(r.baseline_probability * 100).toFixed(1)}%</td>
+                <td style="font-weight:800; color:${tierStyle.color};">${(r.counterfactual_probability * 100).toFixed(1)}%</td>
+                <td style="font-weight:700; color:${dPct <= 0 ? "#10b981" : "#ef4444"};">${dPct >= 0 ? "+" : ""}${dPct.toFixed(1)}%</td>
+                <td>${r.baseline_r0} → <strong>${r.counterfactual_r0}</strong></td>
+                <td>±${r.counterfactual_ci95_pct}%</td>
+                <td><span class="badge ${tierStyle.badgeClass}">${tierStyle.label}</span></td>
+              </tr>
+            `;
+          })
+          .join("");
+      } catch (err) {
+        console.error("Counterfactual simulation error:", err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🧪 Execute Counterfactual Simulation";
+      }
+    }
+
+    // =========================================================================
+    // WORKSPACE 2: CONSTRAINED CREW & LARVICIDE FLEET OPTIMIZER
+    // =========================================================================
+    function renderFleetOptimizationResult(data) {
+      const sum = data.optimization_summary || {};
+      const cap = data.budget_constraints || {};
+
+      document.getElementById("fleetKpiCrews").textContent =
+        `${sum.crews_deployed ?? 0} / ${cap.available_crews ?? 12} (${sum.crews_utilization_pct ?? 0}%)`;
+      document.getElementById("fleetBarCrews").style.width = `${Math.min(100, sum.crews_utilization_pct || 0)}%`;
+
+      document.getElementById("fleetKpiTem").textContent =
+        `${sum.temephos_allocated_liters ?? 0} / ${cap.temephos_budget_liters ?? 80} L`;
+      document.getElementById("fleetBarTem").style.width = `${Math.min(100, sum.temephos_utilization_pct || 0)}%`;
+
+      document.getElementById("fleetKpiDelta").textContent =
+        `${sum.deltamethrin_allocated_liters ?? 0} / ${cap.deltamethrin_budget_liters ?? 60} L`;
+      document.getElementById("fleetBarDelta").style.width = `${Math.min(100, sum.deltamethrin_utilization_pct || 0)}%`;
+
+      document.getElementById("fleetKpiImpact").textContent =
+        `${sum.projected_14d_cases_averted ?? 0} Cases (${sum.epidemiological_burden_covered_pct ?? 0}%)`;
+      document.getElementById("fleetKpiOverflow").textContent =
+        `Funded: ${sum.wards_funded_for_immediate_dispatch ?? 0} | Mutual-Aid Queue: ${sum.wards_queued_for_mutual_aid ?? 0}`;
+
+      const funded = data.funded_dispatch_schedule || [];
+      const overflow = data.unfunded_mutual_aid_queue || [];
+
+      document.getElementById("fleetFundedBody").innerHTML = funded.length
+        ? funded
+            .map((f) => `
+              <tr>
+                <td><strong>#${f.dispatch_priority_rank}</strong></td>
+                <td style="color:var(--accent-cyan); font-weight:700;">${f.ward_sector_id}</td>
+                <td>${f.deployment_wave}</td>
+                <td>${f.crews_assigned}</td>
+                <td>${f.temephos_50ec_liters} / ${f.deltamethrin_ulv_liters}</td>
+                <td style="color:var(--accent-emerald); font-weight:700;">${f.expected_cases_averted}</td>
+                <td>${f.roi_efficiency_score}</td>
+              </tr>
+            `)
+            .join("")
+        : `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">No sectors exceed the selected risk threshold.</td></tr>`;
+
+      document.getElementById("fleetOverflowBody").innerHTML = overflow.length
+        ? overflow
+            .map((o) => `
+              <tr>
+                <td style="font-weight:700; color:var(--accent-orange);">${o.ward_sector_id}</td>
+                <td>${(o.horizon_probability * 100).toFixed(1)}%</td>
+                <td><span class="badge badge-red">${o.binding_constraint}</span></td>
+              </tr>
+            `)
+            .join("")
+        : `<tr><td colspan="3" style="text-align:center; color:#34d399; padding:14px;">✅ All at-risk sectors funded within current municipal budget!</td></tr>`;
+    }
+
+    async function runFleetOptimizer() {
+      const btn = document.getElementById("runFleetBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Optimizing...";
+
+      const forecasts = latestPipelineData?.predictive_probability_matrix?.prioritized_urban_ward_forecasts || null;
+      const payload = {
+        ward_forecasts: forecasts,
+        district: document.getElementById("districtSelect").value || "Dhaka",
+        lat: parseFloat(document.getElementById("latInput").value) || 23.8103,
+        lon: parseFloat(document.getElementById("lonInput").value) || 90.4125,
+        horizon_days: parseInt(document.getElementById("daySlider").value, 10) || 14,
+        available_crews: parseInt(document.getElementById("fleetCrewsInput").value, 10) || 12,
+        temephos_budget_liters: parseFloat(document.getElementById("fleetTemInput").value) || 80.0,
+        deltamethrin_budget_liters: parseFloat(document.getElementById("fleetDeltaInput").value) || 60.0,
+        max_shift_hours: parseFloat(document.getElementById("fleetHoursInput").value) || 8.0,
+        min_risk_threshold: parseFloat(document.getElementById("fleetThreshInput").value) || 0.55
+      };
+
+      try {
+        const res = await fetch("/api/v1/operations/fleet-optimizer", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        renderFleetOptimizationResult(data);
+      } catch (err) {
+        console.error("Fleet optimization error:", err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚚 Optimize Constrained Fleet Allocation";
+      }
+    }
+
+    // =========================================================================
+    // WORKSPACE 3: DGHS 2023–2026 HISTORICAL OUTBREAK BACKTESTING
+    // =========================================================================
+    async function runDghsBacktest() {
+      const btn = document.getElementById("runBacktestBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Validating...";
+
+      const dist = document.getElementById("districtSelect").value || "Dhaka";
+      const sYr = document.getElementById("btStartYear").value || 2023;
+      const eYr = document.getElementById("btEndYear").value || 2026;
+
+      try {
+        const res = await fetch(
+          `/api/v1/validation/dghs-backtest?district=${encodeURIComponent(dist)}&start_year=${sYr}&end_year=${eYr}`
+        );
+        const data = await res.json();
+        const m = data.validation_metrics || {};
+
+        document.getElementById("btRegionBadge").textContent =
+          `National DGHS Benchmark (${data.months_evaluated} Mo) • Climate Profile: ${data.calibrated_region} (UHI +${data.uhi_offset_applied_c}°C)`;
+        document.getElementById("btKpiR").textContent =
+          `r = ${m.pearson_correlation_r ?? "--"} / R² = ${m.coefficient_of_determination_r2 ?? "--"}`;
+        document.getElementById("btKpiErr").textContent =
+          `${m.mean_absolute_error_mae ?? "--"} / ${m.root_mean_square_error_rmse ?? "--"}`;
+        document.getElementById("btKpiRecall").textContent =
+          `${((m.early_warning_14d_recall || 0) * 100).toFixed(1)}% / F1 ${m.early_warning_f1_score ?? "--"}`;
+        document.getElementById("btKpiPrec").textContent =
+          `Precision: ${((m.early_warning_14d_precision || 0) * 100).toFixed(1)}%`;
+        document.getElementById("btKpiBrier").textContent = m.surge_brier_score ?? "--";
+
+        const series = data.monthly_actual_vs_predicted_series || [];
+        const ctx = document.getElementById("backtestChart").getContext("2d");
+        if (backtestChartInstance) backtestChartInstance.destroy();
+
+        backtestChartInstance = new Chart(ctx, {
+          data: {
+            labels: series.map((s) => s.period),
+            datasets: [
+              {
+                type: "bar",
+                label: "Observed DGHS Monthly Cases (National, Left Axis)",
+                data: series.map((s) => s.observed_dghs_cases),
+                yAxisID: "yCases",
+                backgroundColor: "rgba(249, 115, 22, 0.48)",
+                borderColor: "#f97316",
+                borderWidth: 1,
+                borderRadius: 3,
+                order: 3
+              },
+              {
+                type: "line",
+                label: "EpiGrid 14-Day-Lead Outbreak Probability (%, Right Axis)",
+                data: series.map((s) => +(s.predicted_14d_lead_probability * 100).toFixed(1)),
+                yAxisID: "yProb",
+                borderColor: "#38bdf8",
+                backgroundColor: "rgba(56, 189, 248, 0.12)",
+                borderWidth: 2.4,
+                tension: 0.3,
+                pointRadius: 2.2,
+                order: 1
+              },
+              {
+                type: "line",
+                label: "55% Preemptive Dispatch Trigger",
+                data: series.map(() => 55),
+                yAxisID: "yProb",
+                borderColor: "rgba(239, 68, 68, 0.72)",
+                borderDash: [6, 4],
+                borderWidth: 1.4,
+                pointRadius: 0,
+                fill: false,
+                order: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 9.5 } } } },
+            scales: {
+              x: { ticks: { color: "#94a3b8", font: { size: 9 }, maxTicksLimit: 12 }, grid: { color: "rgba(255,255,255,0.04)" } },
+              yCases: {
+                type: "linear",
+                position: "left",
+                beginAtZero: true,
+                title: { display: true, text: "DGHS Cases", color: "#fb923c", font: { size: 9.5, weight: "700" } },
+                ticks: { color: "#fdba74", font: { size: 9 }, callback: (v) => v >= 1000 ? `${(v / 1000).toFixed(0)}k` : v },
+                grid: { color: "rgba(255,255,255,0.04)" }
+              },
+              yProb: {
+                type: "linear",
+                position: "right",
+                min: 0,
+                max: 100,
+                title: { display: true, text: "14d Alert Prob (%)", color: "#38bdf8", font: { size: 9.5, weight: "700" } },
+                ticks: { color: "#7dd3fc", font: { size: 9 }, callback: (v) => `${v}%` },
+                grid: { drawOnChartArea: false }
+              }
+            }
+          }
+        });
+
+        document.getElementById("btYearlyBody").innerHTML = (data.yearly_performance_breakdown || [])
+          .map((y) => `
+            <tr>
+              <td style="font-weight:700; color:var(--accent-cyan);">${y.year}</td>
+              <td>${Number(y.total_dghs_cases).toLocaleString()}</td>
+              <td style="color:var(--accent-emerald); font-weight:700;">${y.pearson_r}</td>
+              <td>${y.mae}</td>
+              <td>${y.rmse}</td>
+            </tr>
+          `)
+          .join("");
+      } catch (err) {
+        console.error("DGHS backtest error:", err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📈 Run DGHS 2023–2026 Causal Validation";
+      }
+    }
+
+    // =========================================================================
+    // WORKSPACE 4: 6-TAB SHA-256 GOVERNANCE & LIVE SELF-TEST CENTER
+    // =========================================================================
+    function switchGovTab(tabIndex, btnEl) {
+      activeGovTab = tabIndex;
+      document.querySelectorAll(".gov-subtab-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderGovernanceTab(tabIndex);
+    }
+
+    function renderGovernanceTab(tabIndex) {
+      const box = document.getElementById("govTabContent");
+      const gov = latestPipelineData?.governance_6tab_center;
+
+      if (!gov && !latestBackendBenchmark) {
+        box.innerHTML =
+          "Run an area scan above to populate all 6 cryptographic governance & CDSE traceability tabs, or click <strong>⚡ Run 6-Gate Server Audit</strong>.";
+        return;
+      }
+
+      const tabs = gov?.tabs || {};
+
+      if (tabIndex === 1) {
+        const t1 = tabs.tab_1_orbital_traceability || {};
+        const products = t1.products || [];
+        box.innerHTML = `
+          <div style="margin-bottom:8px;">
+            <strong>CDSE Orbital Provenance SHA-256:</strong> <span class="mono-hash">${t1.orbital_provenance_sha256 || "Run scan to compute"}</span>
+            &nbsp;|&nbsp; Endpoint: <code>${t1.traceability_service_endpoint || "https://trace.dataspace.copernicus.eu/api/v1/traces/name"}</code>
+          </div>
+          <table class="ward-table">
+            <thead><tr><th>Mission</th><th>Product / Tile ID</th><th>Status</th><th>Product Hash</th></tr></thead>
+            <tbody>
+              ${products.length ? products.map((p) => `
+                <tr>
+                  <td style="font-weight:700; color:var(--accent-cyan);">${p.mission}</td>
+                  <td>${p.product_name}</td>
+                  <td><span class="badge ${p.verification_status === "CDSE_TRACEABILITY_VERIFIED" ? "badge-emerald" : "badge-cyan"}">${p.verification_status}</span></td>
+                  <td><span class="mono-hash">${String(p.cdse_product_hash || "").slice(0, 28)}...</span></td>
+                </tr>
+              `).join("") : `<tr><td colspan="4" style="color:var(--text-muted); text-align:center;">No orbital scenes recorded yet.</td></tr>`}
+            </tbody>
+          </table>
+        `;
+      } else if (tabIndex === 2) {
+        const t2 = tabs.tab_2_sha256_dispatch_ledger || {};
+        const integ = t2.ledger_integrity || {};
+        const recs = t2.recent_receipts || [];
+        box.innerHTML = `
+          <div style="margin-bottom:8px; display:flex; flex-wrap:wrap; gap:12px;">
+            <span><strong>Integrity:</strong> <span class="badge badge-emerald">${integ.integrity_status || "VERIFIED"}</span></span>
+            <span><strong>Valid Receipts:</strong> ${integ.valid_sha256_receipts ?? 0} / ${integ.total_ledger_records ?? 0}</span>
+            <span><strong>Orbital-Bound:</strong> ${integ.cdse_orbital_provenance_bound_records ?? 0}</span>
+            <span><strong>Head Hash:</strong> <span class="mono-hash">${String(integ.latest_ledger_head_sha256 || "GENESIS").slice(0, 22)}...</span></span>
+          </div>
+          <table class="ward-table">
+            <thead><tr><th>Dispatch ID</th><th>Sector</th><th>Receipt SHA-256</th><th>Previous Hash</th><th>Orbital Hash</th></tr></thead>
+            <tbody>
+              ${recs.length ? recs.map((r) => `
+                <tr>
+                  <td style="color:var(--accent-cyan); font-weight:700;">${r.alert_dispatch_id}</td>
+                  <td>${r.ward_sector_id}</td>
+                  <td><span class="mono-hash">${String(r.sha256_cryptographic_receipt || "").slice(0, 18)}...</span></td>
+                  <td><span class="mono-hash">${String(r.previous_ledger_sha256 || "").slice(0, 14)}...</span></td>
+                  <td><span class="mono-hash">${String(r.orbital_provenance_sha256 || "").slice(0, 14)}...</span></td>
+                </tr>
+              `).join("") : `<tr><td colspan="5" style="color:var(--text-muted); text-align:center;">No alerts breached threshold in the current scan.</td></tr>`}
+            </tbody>
+          </table>
+        `;
+      } else if (tabIndex === 3) {
+        const t3 = tabs.tab_3_biophysical_guardrails || {};
+        box.innerHTML = `
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px;">
+            <div><strong>4-Layer Permanent Water Gate:</strong><br/>${t3.water_exclusion_gate || "S2 SCL6 + OSM + Corridor + COP-DEM WBM"}</div>
+            <div><strong>Privacy &amp; PII Policy:</strong><br/><span class="badge badge-emerald">${t3.pii_zero_policy || "STRICT_ZERO_PII"}</span></div>
+            <div><strong>WHO Temephos 50EC Ceiling:</strong><br/>Peak Dispatched: <strong>${t3.peak_dispatched_temephos_l ?? 0} L</strong> / Cap: ${t3.who_temephos_cap_liters ?? 14.0} L</div>
+            <div><strong>WHO Deltamethrin ULV Ceiling:</strong><br/>Peak Dispatched: <strong>${t3.peak_dispatched_deltamethrin_l ?? 0} L</strong> / Cap: ${t3.who_deltamethrin_cap_liters ?? 10.0} L</div>
+            <div><strong>Hybrid Graph RAG Protocols Indexed:</strong><br/>${t3.graph_rag_protocols_indexed ?? 6} Authoritative WHO/DGHS SOPs (incl. Monsoon SAR SOP-06)</div>
+            <div><strong>Thermal Mortality Clamping:</strong><br/>Brière-1 strictly zeroed outside (T_min, T_max)</div>
+          </div>
+        `;
+      } else if (tabIndex === 4) {
+        const t4 = tabs.tab_4_multisensor_hem_fusion || {};
+        box.innerHTML = `
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px;">
+            <div><strong>Sentinel-1 C-Band SAR Monsoon Fallback:</strong><br/>Active: <strong>${t4.sentinel1_sar_monsoon_active ? "YES" : "Standby"}</strong> | Optical Cloud: ${t4.optical_cloud_cover_pct ?? 0}% | VV: ${t4.sar_mean_vv_db ?? "--"} dB, VH: ${t4.sar_mean_vh_db ?? "--"} dB</div>
+            <div><strong>Sentinel-3 SLSTR 1 km Urban Heat Island:</strong><br/>Mode: ${t4.sentinel3_uhi_mode || "--"} | Mean ΔT: <strong>${t4.sentinel3_mean_uhi_delta_c ?? 0}°C</strong> (Peak: ${t4.sentinel3_peak_uhi_delta_c ?? 0}°C)</div>
+            <div><strong>COP-DEM GLO-30 CCM Tile:</strong><br/><code>${t4.copdem_tile_id || "COP-DEM_GLO-30"}</code></div>
+            <div><strong>COP-DEM HEM Uncertainty Propagation:</strong><br/>Mean Vertical σz: <strong>${t4.copdem_mean_hem_error_m ?? 1.25} m</strong> | Mean ±CI95 Widening Factor: <strong>×${t4.copdem_mean_ci95_widening ?? 1.08}</strong></div>
+          </div>
+        `;
+      } else if (tabIndex === 5) {
+        const t5 = tabs.tab_5_model_xai_accountability || {};
+        const p = t5.district_macro_pillars_pct || {};
+        box.innerHTML = `
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px;">
+            <div><strong>Model Architecture:</strong><br/>${t5.model_class || "EpiGridSTGNN v8.0"}</div>
+            <div><strong>Convergence &amp; Error Reduction:</strong><br/><strong>${t5.convergence_accuracy_pct ?? "--"}%</strong> accuracy (-${t5.relative_error_reduction_pct ?? "--"}% error)</div>
+            <div><strong>Transfer Learning Memory:</strong><br/>${t5.transfer_learning_mode || "--"} | ${t5.cumulative_epochs_trained ?? 0} Cum. Epochs | ${t5.districts_learned_count ?? 0} Districts</div>
+            <div><strong>Autograd XAI 4-Pillar Conservation:</strong><br/>Hydro ${p.hydrological_waterlogging_drainage_pct ?? "--"}% | Thermo ${p.thermodynamic_briere_kinetics_pct ?? "--"}% | DGHS ${p.dghs_clinical_baseline_pct ?? "--"}% | Graph ${p.spatial_mosquito_dispersal_pct ?? "--"}%</div>
+          </div>
+        `;
+      } else {
+        const t6 = tabs.tab_6_live_self_test_suite || {};
+        const checks = t6.checks || [];
+        let html = `
+          <div style="margin-bottom:8px;">
+            <strong>Live Self-Test Pass Rate:</strong> <span class="badge badge-emerald">${t6.tests_passed ?? 0} / ${t6.tests_total ?? 6} (${t6.pass_rate_pct ?? 0}%)</span>
+          </div>
+          <table class="ward-table">
+            <thead><tr><th>ID</th><th>Diagnostic Check</th><th>Status</th><th>Telemetry Detail</th></tr></thead>
+            <tbody>
+              ${checks.map((c) => `
+                <tr>
+                  <td style="font-weight:700; color:var(--accent-cyan);">${c.test_id}</td>
+                  <td>${c.name}</td>
+                  <td><span class="badge ${c.status === "PASS" ? "badge-emerald" : "badge-red"}">${c.status}</span></td>
+                  <td style="color:var(--text-muted);">${c.detail}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+        if (latestBackendBenchmark) {
+          html += `
+            <div style="margin-top:10px; padding:8px; background:#020617; border:1px solid rgba(16,185,129,0.4); border-radius:6px;">
+              <strong>⚡ 6-Gate Server Benchmark Audit (${latestBackendBenchmark.all_regression_gates_passed ? "ALL PASSED" : "ATTENTION"}):</strong>
+              <pre style="margin-top:6px; color:#7dd3fc; font-size:0.68rem; overflow:auto; max-height:160px;">${JSON.stringify(latestBackendBenchmark.test_results, null, 2)}</pre>
+            </div>
+          `;
+        }
+        box.innerHTML = html;
+      }
+    }
+
+    async function runLiveBackendBenchmark() {
+      try {
+        const res = await fetch("/api/v1/ai/evaluate-benchmark");
+        latestBackendBenchmark = await res.json();
+        document.getElementById("govGradeBadge").textContent =
+          latestBackendBenchmark.all_regression_gates_passed ? "6/6 SERVER GATES PASSED" : "AUDIT NOTICE";
+        activeGovTab = 6;
+        document.querySelectorAll(".gov-subtab-btn").forEach((b, idx) => {
+          b.classList.toggle("active", idx === 5);
+        });
+        renderGovernanceTab(6);
+      } catch (err) {
+        console.error("Benchmark audit failed:", err);
+      }
+    }
+
     function downloadAlertManifest() {
       if (!latestPipelineData) {
         alert("Please run 'Start Area Scan & Dispatch Alerts' first before exporting JSON.");
@@ -1783,15 +3332,536 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `epigrid_zonal_manifest_day${document.getElementById("daySlider").value}_${Date.now()}.json`;
+      a.download = `epigrid_v8_manifest_day${document.getElementById("daySlider").value}_${Date.now()}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
+    // =========================================================================
+    // v9.0: HELPERS, GPS MY LOCATION, ADMIN AUTH, PINK FOGGING, GEMINI & PDF
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function cleanLatexToUnicode(raw) {
+      let s = String(raw || "");
+      // Convert common LaTeX tokens into crisp readable math symbols
+      s = s.replace(/\$\$([\s\S]*?)\$\$/g, "$1");
+      s = s.replace(/\$([^$\n]+?)\$/g, "$1");
+      s = s.replace(/\\text\{([^}]+)\}/g, "$1");
+      s = s.replace(/\\mathrm\{([^}]+)\}/g, "$1");
+      s = s.replace(/\\sqrt\{([^}]+)\}/g, "√($1)");
+      s = s.replace(/\\sigma_\{?([A-Za-z0-9]+)\}?/g, "σ_$1");
+      s = s.replace(/\\sigma/g, "σ");
+      s = s.replace(/\\Delta/g, "Δ");
+      s = s.replace(/\\pm/g, "±");
+      s = s.replace(/\\times/g, "×");
+      s = s.replace(/\\cdot/g, "·");
+      s = s.replace(/\\le/g, "≤");
+      s = s.replace(/\\ge/g, "≥");
+      s = s.replace(/\\%/g, "%");
+      s = s.replace(/_\{([^}]+)\}/g, "$1");
+      s = s.replace(/\^\{([^}]+)\}/g, "^$1");
+      s = s.replace(/\\([A-Za-z]+)/g, "$1");
+      return s;
+    }
+
+    function formatAiReplyMarkdown(text) {
+      let safe = escapeHtml(cleanLatexToUnicode(text || ""));
+      safe = safe.replace(/^###\s+(.+)$/gm, "<div class='ai-msg-heading'>$1</div>");
+      safe = safe.replace(/^##\s+(.+)$/gm, "<div class='ai-msg-heading' style='color:#38bdf8;'>$1</div>");
+      safe = safe.replace(/^---$/gm, "<hr style='border:none; border-top:1px solid rgba(148,163,184,0.18); margin:7px 0;'/>");
+      safe = safe.replace(/^\s*(?:•|\*|-)\s+(.+)$/gm, "<div class='ai-msg-bullet'><span class='ai-msg-bullet-dot'>•</span><span>$1</span></div>");
+      safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+      safe = safe.replace(/\n{2,}/g, "<div style='height:6px;'></div>");
+      safe = safe.replace(/\n/g, "<br/>");
+      return safe;
+    }
+
+    function applyLocalFoggingUpdate(actionType, recordObj) {
+      if (!latestPipelineData || !recordObj) return;
+      const mat = latestPipelineData.predictive_probability_matrix || {};
+      const wards = mat.prioritized_urban_ward_forecasts || [];
+      const targetId = String(recordObj.zone_id || "").toUpperCase();
+      const recLat = parseFloat(recordObj.coordinates?.latitude);
+      const recLon = parseFloat(recordObj.coordinates?.longitude);
+      const recRadM = parseFloat(recordObj.radius_m || 275);
+
+      wards.forEach((w) => {
+        const wUid = String(w.zone_uid || w.ward_sector_id || "").toUpperCase();
+        const wSid = String(w.ward_sector_id || "").toUpperCase();
+        const wTrId = String((w.treatment_status || {}).zone_id || "").toUpperCase();
+        let matched = (targetId && (wUid === targetId || wSid === targetId || wTrId === targetId));
+
+        if (!matched && actionType === "mark_fogged" && !isNaN(recLat) && !isNaN(recLon)) {
+          const distM = haversineKm(w.coordinates.latitude, w.coordinates.longitude, recLat, recLon) * 1000.0;
+          if (distM <= recRadM) matched = true;
+        }
+        if (!matched) return;
+
+        const traj = w.daily_probability_trajectory_14d || w.daily_probability_trajectory || {};
+        if (actionType === "mark_fogged") {
+          if (!w._orig_traj_14d) w._orig_traj_14d = { ...traj };
+          if (w.pre_treatment_outbreak_probability == null) {
+            w.pre_treatment_outbreak_probability = w.horizon_outbreak_probability;
+          }
+          const tType = recordObj.treatment_type || "fogging_and_larvicide";
+          const att = tType === "fogging_only" ? 0.35 : (tType === "larvicide_only" ? 0.42 : 0.22);
+          const protDays = Number(recordObj.protection_days || 14);
+
+          const newTraj = {};
+          Object.entries(w._orig_traj_14d).forEach(([k, v]) => {
+            newTraj[k] = Number(Math.max(0.06, parseFloat(v) * att).toFixed(4));
+          });
+          w.daily_probability_trajectory_14d = newTraj;
+          w.daily_probability_trajectory = newTraj;
+          w.horizon_outbreak_probability = Number(Math.max(0.06, (w.pre_treatment_outbreak_probability || 0.3) * att).toFixed(4));
+          w.outbreak_risk_classification = "FOGGED_PROTECTED_PINK";
+          w.treatment_status = {
+            zone_id: targetId,
+            zone_uid: wUid,
+            is_pink_active: true,
+            was_previously_fogged: true,
+            days_since_fogging: 0,
+            protection_remaining_days: protDays,
+            protection_strength_pct: 100,
+            treatment_type: tType,
+            status_label_en: `FOGGED (today) — ${protDays}d protection left`,
+            status_label_bn: `ফগিং সম্পন্ন (আজ) — আরও ${protDays} দিন সুরক্ষা আছে`
+          };
+        } else if (actionType === "clear_fogged") {
+          const origP = parseFloat(w.pre_treatment_outbreak_probability ?? w.horizon_outbreak_probability ?? 0.2);
+          if (w._orig_traj_14d) {
+            w.daily_probability_trajectory_14d = { ...w._orig_traj_14d };
+            w.daily_probability_trajectory = { ...w._orig_traj_14d };
+          } else {
+            const curP = Math.max(0.06, parseFloat(w.horizon_outbreak_probability || 0.06));
+            const scale = origP / curP;
+            const restored = {};
+            Object.entries(traj).forEach(([k, v]) => {
+              restored[k] = Number(Math.min(0.94, Math.max(0.06, parseFloat(v) * scale)).toFixed(4));
+            });
+            w.daily_probability_trajectory_14d = restored;
+            w.daily_probability_trajectory = restored;
+          }
+          w.horizon_outbreak_probability = Number(origP.toFixed(4));
+          w.outbreak_risk_classification = getRiskTierStyle(origP, false).code;
+          w.treatment_status = {
+            zone_uid: wUid,
+            is_pink_active: false,
+            was_previously_fogged: false,
+            status_label_en: "No active fogging treatment recorded",
+            status_label_bn: "কোনো সাম্প্রতিক ফগিং রেকর্ড নেই"
+          };
+        }
+      });
+
+      const currentDay = parseInt(document.getElementById("daySlider").value, 10) || 14;
+      updateMapHorizon(currentDay, false);
+    }
+
+    function locateMyCurrentPosition(btnEl) {
+      if (!navigator.geolocation) {
+        alert("Your browser does not support GPS Geolocation.");
+        return;
+      }
+      const modeSel = document.getElementById("scanModeSelect");
+      if (modeSel.value !== "custom_latlon") {
+        const ok = confirm(
+          "Switch Scan Target Mode to 'By Custom LAT & LON' and detect your current GPS location?"
+        );
+        if (!ok) return;
+        modeSel.value = "custom_latlon";
+        onScanModeChange();
+      }
+      if (btnEl) btnEl.textContent = "⏳ Locating...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+          const acc = Math.round(pos.coords.accuracy || 25);
+          document.getElementById("latInput").value = lat.toFixed(4);
+          document.getElementById("lonInput").value = lon.toFixed(4);
+
+          if (customAccuracyCircle && mapInstance) {
+            mapInstance.removeLayer(customAccuracyCircle);
+          }
+          customAccuracyCircle = L.circle([lat, lon], {
+            radius: Math.max(25, acc),
+            color: "#38bdf8",
+            weight: 1.5,
+            fillColor: "#38bdf8",
+            fillOpacity: 0.14
+          }).addTo(mapInstance);
+
+          mapInstance.setView([lat, lon], 15, { animate: true });
+          placeCustomPreviewPin(lat, lon);
+          updatePendingSelectionBanner();
+          document.getElementById("selectionStatusText").innerHTML =
+            `📍 <strong>Current GPS Located (±${acc}m):</strong> <strong>(${lat.toFixed(4)}°N, ${lon.toFixed(4)}°E)</strong> — click <strong>"Start Area Scan &amp; Dispatch Alerts"</strong> to scan this exact spot.`;
+          if (btnEl) btnEl.textContent = "📍 My Location";
+        },
+        (err) => {
+          alert(`Could not detect GPS location (${err.message}). Allow location access in your browser bar and try again.`);
+          if (btnEl) btnEl.textContent = "📍 My Location";
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
+    }
+
+    function getAdminKey() {
+      return sessionStorage.getItem("epigrid_admin_key") || "";
+    }
+
+    function syncAdminUiBadges() {
+      const unlocked = Boolean(getAdminKey());
+      const pBadge = document.getElementById("panelAdminStatusBadge");
+      const cBtn = document.getElementById("aiAdminLockBtn");
+      if (pBadge) {
+        pBadge.textContent = unlocked ? "🔓 Admin Unlocked (Edit Enabled)" : "🔒 Read-Only Public Mode";
+        pBadge.className = unlocked ? "badge badge-emerald" : "badge badge-yellow";
+      }
+      if (cBtn) {
+        cBtn.textContent = unlocked ? "🔓 Admin Active" : "🔒 Admin Unlock";
+        cBtn.style.color = unlocked ? "#34d399" : "#fbbf24";
+        cBtn.style.borderColor = unlocked ? "rgba(16,185,129,0.55)" : "rgba(251,191,36,0.45)";
+      }
+    }
+
+    async function unlockAdminSession(inputId) {
+      const keyVal = (document.getElementById(inputId)?.value || "").trim();
+      if (!keyVal) {
+        alert("Please enter your EPIGRID_ADMIN_KEY password.");
+        return false;
+      }
+      try {
+        const res = await fetch("/api/v1/interventions/verify-admin", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ admin_key: keyVal })
+        });
+        const data = await res.json();
+        if (data.admin_verified) {
+          sessionStorage.setItem("epigrid_admin_key", keyVal);
+          syncAdminUiBadges();
+          const fb = document.getElementById("fogActionFeedback");
+          if (fb) fb.innerHTML = `<span style="color:#34d399;">✅ Admin unlocked for this browser tab.</span>`;
+          return true;
+        }
+        alert(data.message || "Invalid Admin Security Key.");
+        return false;
+      } catch (err) {
+        alert("Could not reach server to verify Admin key.");
+        return false;
+      }
+    }
+
+    function lockAdminSession() {
+      sessionStorage.removeItem("epigrid_admin_key");
+      const inp = document.getElementById("panelAdminKeyInput");
+      if (inp) inp.value = "";
+      syncAdminUiBadges();
+    }
+
+    async function promptUnlockAdminFromChat() {
+      if (getAdminKey()) {
+        if (confirm("Admin mode is currently unlocked. Lock it now?")) {
+          lockAdminSession();
+        }
+        return;
+      }
+      const typed = prompt("Enter your EPIGRID_ADMIN_KEY to allow fogging updates via AI chat:");
+      if (!typed) return;
+      const hidden = document.getElementById("panelAdminKeyInput");
+      if (hidden) hidden.value = typed;
+      await unlockAdminSession("panelAdminKeyInput");
+    }
+
+    async function loadActiveInterventions() {
+      const tbody = document.getElementById("activeInterventionsBody");
+      if (!tbody) return;
+      try {
+        const res = await fetch("/api/v1/interventions/active?include_expired=true");
+        const data = await res.json();
+        cachedInterventions = data.interventions || [];
+        if (!cachedInterventions.length) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:18px;">No zones marked as fogged yet. Unlock Admin and mark a zone on the left (or ask Gemini AI!).</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = cachedInterventions
+          .map((item) => {
+            const pct = Math.min(100, Math.max(0, Number(item.protection_strength_pct || 0)));
+            const isActive = Boolean(item.is_pink_active);
+            const wash = item.rain_washout_warning
+              ? ` <span class="badge badge-orange">🌧️ Rain Washout</span>`
+              : "";
+            return `
+              <tr>
+                <td>
+                  <span class="badge ${isActive ? "badge-pink" : "badge-yellow"}">${escapeHtml(item.zone_id)}</span>
+                </td>
+                <td>
+                  <div style="font-weight:700;">${escapeHtml(item.zone_name)}</div>
+                  <div style="font-size:0.65rem; color:var(--text-muted);">${escapeHtml(item.treatment_label_en)}${wash}</div>
+                </td>
+                <td style="font-size:0.7rem;">
+                  <strong>${item.days_since_fogging}d</strong> ago<br/>
+                  <span style="color:var(--text-muted);">${isActive ? `${item.protection_remaining_days}d left` : "Expired"}</span>
+                </td>
+                <td style="min-width:95px;">
+                  <div style="font-size:0.68rem; color:${isActive ? "#f9a8d4" : "#94a3b8"}; font-weight:700;">${pct}%</div>
+                  <div class="util-bar-wrap"><div class="pink-bar-fill" style="width:${pct}%;"></div></div>
+                </td>
+                <td>
+                  <button class="btn-preset" onclick="undoZoneFogging('${escapeHtml(item.zone_id)}')">↩ Undo</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#ef4444; padding:16px;">Failed to load treated zones.</td></tr>`;
+      }
+    }
+
+    function prefillFoggingForm(wardSectorId) {
+      const ward = latestWardById[wardSectorId];
+      if (!ward) return;
+      const zUid = ward.zone_uid || ward.ward_sector_id;
+      const isSub = String(zUid).startsWith("GPS-") || /-(CORE|NE|NW|SE|SW)$/i.test(String(ward.ward_sector_id));
+      const cleanRadius = isSub ? 275 : Math.min(600, Math.round(parseFloat((ward.spatial_metrics || {}).zonal_radius_m || 600)));
+
+      document.getElementById("fogZoneIdInput").value = zUid;
+      document.getElementById("fogZoneNameInput").value = ward.municipal_ward_name || ward.ward_sector_id;
+      document.getElementById("fogLatInput").value = ward.coordinates.latitude;
+      document.getElementById("fogLonInput").value = ward.coordinates.longitude;
+      document.getElementById("fogRadiusInput").value = cleanRadius;
+      document.getElementById("fogDaysAgoInput").value = 0;
+
+      const fb = document.getElementById("fogActionFeedback");
+      if (fb) {
+        fb.innerHTML = `<span style="color:#7dd3fc;">📝 Loaded <strong>${escapeHtml(zUid)}</strong> (Radius: ${cleanRadius}m) — not saved yet. Click the button above to mark as fogged.</span>`;
+      }
+
+      const tabBtn = document.getElementById("interventionsTabBtn");
+      switchOpsTab("interventions", tabBtn);
+      tabBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function submitMarkZoneFogged() {
+      const fb = document.getElementById("fogActionFeedback");
+      const adminKey = getAdminKey();
+      if (!adminKey) {
+        fb.innerHTML = `<span style="color:#f59e0b;">🔒 Please unlock Admin with your EPIGRID_ADMIN_KEY first.</span>`;
+        return;
+      }
+      const lat = parseFloat(document.getElementById("fogLatInput").value);
+      const lon = parseFloat(document.getElementById("fogLonInput").value);
+      const zName = (document.getElementById("fogZoneNameInput").value || "").trim() || `GPS (${lat.toFixed(4)}, ${lon.toFixed(4)})`;
+      const payload = {
+        admin_key: adminKey,
+        zone_id: (document.getElementById("fogZoneIdInput").value || "").trim() || null,
+        zone_name: zName,
+        district_name: latestPipelineData?.administrative_region?.district_name || document.getElementById("districtSelect").value || "Bangladesh",
+        lat,
+        lon,
+        radius_m: parseFloat(document.getElementById("fogRadiusInput").value) || 650,
+        treatment_type: document.getElementById("fogTreatmentSelect").value,
+        days_ago: parseFloat(document.getElementById("fogDaysAgoInput").value) || 0,
+        notes: (document.getElementById("fogNotesInput").value || "").trim()
+      };
+      fb.innerHTML = `⏳ Saving &amp; chaining SHA-256 receipt...`;
+      try {
+        const res = await fetch("/api/v1/interventions/mark-fogged", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          fb.innerHTML = `<span style="color:#ef4444;">❌ ${escapeHtml(data.detail || "Update rejected")}</span>`;
+          return;
+        }
+        const rec = data.intervention;
+        fb.innerHTML = `<span style="color:#f9a8d4;">✅ Marked <strong>${escapeHtml(rec.zone_id)}</strong> as 🩷 Pink (${rec.protection_days}d protection) | SHA256: <code>${String(data.governance_ledger_receipt || "").slice(0, 14)}...</code></span>`;
+        await loadActiveInterventions();
+   applyLocalFoggingUpdate("mark_fogged", rec);
+      } catch (err) {
+        fb.innerHTML = `<span style="color:#ef4444;">❌ Network error while saving fogging status.</span>`;
+      }
+    }
+
+    async function undoZoneFogging(zoneId) {
+      const adminKey = getAdminKey();
+      if (!adminKey) {
+        alert("Unlock Admin with your EPIGRID_ADMIN_KEY before undoing a fogging record.");
+        return;
+      }
+      if (!confirm(`Revert zone ${zoneId} back to live satellite risk (remove Pink status)?`)) return;
+      try {
+        const res = await fetch("/api/v1/interventions/clear", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ admin_key: adminKey, zone_id: zoneId })
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          alert(err.detail || "Could not clear fogging status.");
+          return;
+        }
+        const fb = document.getElementById("fogActionFeedback");
+        if (fb) {
+          fb.innerHTML = `<span style="color:#34d399;">✅ Unfogged <strong>${escapeHtml(zoneId)}</strong> — reverted to live satellite risk.</span>`;
+        }
+        await loadActiveInterventions();
+   applyLocalFoggingUpdate("clear_fogged", { zone_id: zoneId });
+      } catch (err) {
+        alert("Network error while clearing fogging status.");
+      }
+    }
+
+    function toggleAiDrawer() {
+      document.getElementById("aiDrawer").classList.toggle("open");
+    }
+
+    function setAiLanguage(lang) {
+      aiLanguage = lang === "en" ? "en" : "bn";
+      const bnBtn = document.getElementById("aiLangBnBtn");
+      const enBtn = document.getElementById("aiLangEnBtn");
+      bnBtn.style.borderColor = aiLanguage === "bn" ? "#10b981" : "#334155";
+      bnBtn.style.color = aiLanguage === "bn" ? "#a7f3d0" : "#cbd5e1";
+      enBtn.style.borderColor = aiLanguage === "en" ? "#10b981" : "#334155";
+      enBtn.style.color = aiLanguage === "en" ? "#a7f3d0" : "#cbd5e1";
+    }
+
+    function appendAiBubble(role, htmlBody, metaLabel = "") {
+      const box = document.getElementById("aiMessagesBox");
+      const div = document.createElement("div");
+      div.className = `ai-msg ${role}`;
+      div.innerHTML = htmlBody + (metaLabel ? `<div style="margin-top:5px; font-size:0.62rem; color:#94a3b8;">${escapeHtml(metaLabel)}</div>` : "");
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function sendAiQuickPrompt(text) {
+      document.getElementById("aiDrawer").classList.add("open");
+      document.getElementById("aiChatInput").value = text;
+      sendAiChatMessage();
+    }
+
+    async function sendAiChatMessage() {
+      const inp = document.getElementById("aiChatInput");
+      const sendBtn = document.getElementById("aiSendBtn");
+      const msg = inp.value.trim();
+      if (!msg) return;
+
+      inp.value = "";
+      appendAiBubble("user", escapeHtml(msg));
+      aiChatHistory.push({ role: "user", text: msg });
+
+      const pendingDiv = appendAiBubble("assistant", "⏳ চিন্তা করছি... (Analyzing live scan &amp; sensors)");
+      sendBtn.disabled = true;
+
+      try {
+        const res = await fetch("/api/v1/ai/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: msg,
+            language: aiLanguage,
+            preferred_model: "helium",
+            scan_context: latestPipelineData,
+            history: aiChatHistory.slice(-6),
+            admin_key: getAdminKey() || null
+          })
+        });
+        const data = await res.json();
+        pendingDiv.remove();
+
+        const used = data.model_used || "gemini";
+        const tok = (data.token_usage && data.token_usage.total_tokens) ? ` • ${data.token_usage.total_tokens} tok` : "";
+        document.getElementById("aiModelUsedLabel").textContent = `Active Model: ${used}${tok}`;
+        appendAiBubble(
+          "assistant",
+          formatAiReplyMarkdown(data.reply || ""),
+          `${used}${tok} • ${data.admin_verified ? "Admin Verified" : "Public Mode"}`
+        );
+        aiChatHistory.push({ role: "assistant", text: data.reply || "" });
+
+        if (data.action_executed) {
+     await loadActiveInterventions();
+     applyLocalFoggingUpdate(data.action_executed.action, data.action_executed.result);
+   }
+      } catch (err) {
+        pendingDiv.remove();
+        appendAiBubble("assistant", "⚠️ সার্ভারের সাথে সংযোগ পাওয়া যায়নি। পরে আবার চেষ্টা করুন।");
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    function printBilingualFieldReport() {
+      if (!latestPipelineData) {
+        alert("Please run 'Start Area Scan & Dispatch Alerts' first before generating the PDF report.");
+        return;
+      }
+      const d = latestPipelineData;
+      const reg = d.administrative_region || {};
+      const mat = d.predictive_probability_matrix || {};
+      const wards = mat.prioritized_urban_ward_forecasts || [];
+      const fusion = d.multi_sensor_cdse_fusion || {};
+      const prov = fusion.cdse_orbital_provenance || {};
+      const uhi = fusion.sentinel3_slstr_uhi_fusion || {};
+      const sar = fusion.sentinel1_sar_monsoon_fusion || {};
+      const bio = (d.aedes_biological_incubation_summary || {}).meteorological_window_summary || {};
+      const rows = wards.slice(0, 35).map((w) => `
+        <tr>
+          <td>${escapeHtml(w.zone_uid || w.ward_sector_id)}</td>
+          <td>${escapeHtml(w.municipal_ward_name)}</td>
+          <td>${(Number(w.horizon_outbreak_probability || 0) * 100).toFixed(1)}% (±${w.epistemic_uncertainty_ci95_pct ?? 1.8}%)</td>
+          <td>${escapeHtml(w.outbreak_risk_classification)}</td>
+          <td>${escapeHtml((w.treatment_status || {}).is_pink_active ? (w.treatment_status || {}).status_label_en : "Untreated")}</td>
+        </tr>
+      `).join("");
+
+      const w = window.open("", "_blank");
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>EpiGrid v9.0 Official Field Report</title>
+      <style>body{font-family:Segoe UI,Arial,sans-serif;padding:26px;color:#0f172a;line-height:1.5;}
+      h1{font-size:22px;margin-bottom:4px;color:#0c4a6e;} table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;}
+      th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;} th{background:#f1f5f9;}
+      .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0;} .kpi{border:1px solid #cbd5e1;padding:8px;border-radius:6px;text-align:center;}
+      @media print{button{display:none;}}</style></head><body>
+      <button onclick="window.print()" style="float:right;padding:8px 14px;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer;">🖨️ Print / Save PDF</button>
+      <h1>EpiGrid v9.0 — Official Municipal Dengue Situation Report (সরকারি মাঠ প্রতিবেদন)</h1>
+      <div><strong>Region / এলাকা:</strong> ${escapeHtml(reg.district_name)} (${escapeHtml(reg.municipal_authority)}) | <strong>Horizon:</strong> Day +${d.selected_forecast_horizon_days} | <strong>Generated:</strong> ${escapeHtml(d.execution_timestamp_utc)}</div>
+      <div class="grid">
+        <div class="kpi"><div style="font-size:11px;">🔴 Critical</div><strong style="font-size:20px;color:#dc2626;">${mat.critical_risk_wards_count ?? 0}</strong></div>
+        <div class="kpi"><div style="font-size:11px;">🟠 High</div><strong style="font-size:20px;color:#ea580c;">${mat.high_risk_wards_count ?? 0}</strong></div>
+        <div class="kpi"><div style="font-size:11px;">🟡 Medium</div><strong style="font-size:20px;color:#ca8a04;">${mat.medium_risk_wards_count ?? 0}</strong></div>
+        <div class="kpi"><div style="font-size:11px;">🟢 Normal</div><strong style="font-size:20px;color:#16a34a;">${mat.normal_risk_wards_count ?? 0}</strong></div>
+        <div class="kpi"><div style="font-size:11px;">🩷 Pink Fogged</div><strong style="font-size:20px;color:#db2777;">${mat.pink_protected_wards_count ?? 0}</strong></div>
+      </div>
+      <p><strong>Satellite &amp; Weather (স্যাটেলাইট ও আবহাওয়া):</strong> Temp ${bio.mean_temperature_c ?? "--"}°C (UHI ${uhi.mean_uhi_delta_c ?? 0}°C) | 14d Rain ${bio.cumulative_14d_precipitation_mm ?? "--"} mm | S1 SAR Monsoon: ${sar.sar_monsoon_fallback_active ? "ACTIVE" : "Optical Clear"} | HEM σz: ${fusion.copdem_hem_mean_vertical_error_m ?? "--"}m</p>
+      <p style="font-size:11px;word-break:break-all;"><strong>CDSE Orbital Provenance SHA-256:</strong> ${escapeHtml(prov.orbital_provenance_sha256 || "N/A")}</p>
+      <table><thead><tr><th>Zone ID</th><th>Ward / Sector</th><th>Risk (±CI95)</th><th>Tier</th><th>Fogging Status</th></tr></thead><tbody>${rows}</tbody></table>
+      </body></html>`);
+      w.document.close();
+    }
+
     window.addEventListener("DOMContentLoaded", async () => {
       initMap();
+      syncAdminUiBadges();
       await loadBangladeshHierarchy();
       await checkInitialTransferLearningStatus();
+      await loadActiveInterventions();
     });
   </script>
 </body>

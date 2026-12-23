@@ -1,2 +1,7 @@
 venv/
 .env
+data/*.db*
+*.bak
+__pycache__/
+*.pyc
+models/*.pt
