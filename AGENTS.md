@@ -1,7 +1,7 @@
-# EpiGrid v9.0: Autonomous Multi-Agent, Multi-Sensor CDSE, Gemini Neon/Helium Copilot & Pink Fogging Memory Specification (AGENTS.md)
+# EpiGrid v10.0: Autonomous Multi-Agent, Multi-Sensor CDSE, Gemini Neon/Helium Copilot & Pink Fogging Memory Specification (AGENTS.md)
 
 ## 1. System Overview & Mission
-EpiGrid (v9.0) is a 5-Phase Physics-Informed Spatio-Temporal Graph Neural Network (`PINN-ST-GNN`), Multi-Sensor Copernicus Earth Observation, Persistent SQLite Field-Fogging Memory (🩷 Pink Decay Physics), Bilingual Bangla/English **Gemini Neon/Helium** AI Copilot, Counterfactual Simulation, Constrained Fleet Optimization, Hybrid Graph RAG, and 6-Tab SHA-256 Governance Command Center for true 14-day-forward preemptive dengue defense across all 8 Divisions, 64 Districts, Municipal Wards (including all 129 Dhaka DNCC/DSCC wards), and Custom GPS Sectors of Bangladesh.
+EpiGrid (v10.0) is a 5-Phase Physics-Informed Spatio-Temporal Graph Neural Network (`PINN-ST-GNN`), Multi-Sensor Copernicus Earth Observation, Persistent SQLite Field-Fogging Memory (🩷 Pink Decay Physics), Bilingual Bangla/English **Gemini Neon/Helium** AI Copilot, Counterfactual Simulation, Constrained Fleet Optimization, Hybrid Graph RAG, and 6-Tab SHA-256 Governance Command Center for true 14-day-forward preemptive dengue defense across all 8 Divisions, 64 Districts, Municipal Wards (including all 129 Dhaka DNCC/DSCC wards), and Custom GPS Sectors of Bangladesh.
 
 ## 2. Autonomous Agent Pipeline & Orchestration (`FastAPI` + `MCP`)
 
@@ -34,7 +34,7 @@ EpiGrid (v9.0) is a 5-Phase Physics-Informed Spatio-Temporal Graph Neural Networ
 - **Constrained Fleet Optimizer & Duplicate-Spray Guard:** Automatically excludes active **🩷 Pink** treated zones from emergency dispatch and fleet allocation to prevent chemical waste and ecological overdose (`Temephos ≤ 14 L`, `Deltamethrin ≤ 10 L`).
 - **Gemini Neon/Helium Bilingual Copilot (`services/gemini_assistant.py`):** Dynamically discovers active **Gemini Neon** and **Gemini Helium** models via `GEMINI_API_KEY`, explains live scan results, formulas, and controls in plain Bangla (`bn`) or English (`en`), and executes Admin-key-verified fogging updates chained into `logs/municipal_alerts_ledger.json`.
 
-## 3. Live Endpoints & MCP Server (`v9.0.0`)
+## 3. Live Endpoints & MCP Server (`v10.0.0`)
 - **Command Center UI (with `📍 My Location`, 🩷 Pink Map/Registry, Gemini Drawer & Bilingual PDF Report):** `GET /dashboard`
 - **Live Whitepaper & OpenAPI:** `GET /docs`, `GET /swagger`
 - **Gemini Neon/Helium Chat:** `POST /api/v1/ai/chat`

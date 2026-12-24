@@ -1,4 +1,4 @@
-# EpiGrid v9.0 Spec-Driven AI-DLC, Multi-Sensor CDSE, Pink Fogging Memory & Gemini Copilot Rules (.cursorrules)
+# EpiGrid v10.0 Spec-Driven AI-DLC, Multi-Sensor CDSE, Pink Fogging Memory & Gemini Copilot Rules (.cursorrules)
 
 1. **Zero Hardcoded Drainage Efficiency:** Never hardcode `drainage_efficiency`, `retention_multiplier`, or `default_structure` in any ward dictionary or custom GPS scan. All modes must compute hydrology autonomously via `compute_autonomous_coordinate_hydrology(lat, lon)` paired with live Sentinel-2/Sentinel-1, USDA-NRCS Curve Number (CN), Urban Tree-Canopy Regime Switch, and 30m COP-DEM GLO-30.
 2. **4-Layer Permanent Water Exclusion Gate:** Always enforce Sentinel-2 `SCL==6` 3x3 + OSM Overpass 12m + verified river/lake polygons + COP-DEM GLO-30 WBM so open water bodies are never flagged as breeding nodes.

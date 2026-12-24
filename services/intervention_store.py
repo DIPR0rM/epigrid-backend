@@ -228,6 +228,19 @@ def clear_zone_intervention(zone_id: str) -> dict:
     }
 
 
+def clear_all_interventions() -> dict:
+    """Admin helper to clear all active Pink fogging records at once."""
+    init_intervention_db()
+    with _get_conn() as conn:
+        cur = conn.execute("UPDATE interventions SET active = 0 WHERE active = 1;")
+        affected = cur.rowcount
+    return {
+        "zone_id": "ALL_ZONES",
+        "cleared_records": affected,
+        "status": "ALL_CLEARED_REVERTED_TO_LIVE_SATELLITE",
+    }
+
+
 def _evaluate_record_decay(row: sqlite3.Row, post_treatment_rain_mm: float = 0.0) -> dict:
     now_utc = datetime.now(timezone.utc)
     try:
@@ -343,12 +356,16 @@ def lookup_zone_intervention(
     best_match = None
     best_dist_m = float("inf")
 
+    is_named_ward = bool(wid_upper) and not wid_upper.startswith("GPS-")
     for r in rows:
         r_zid = str(r["zone_id"]).upper()
         if r_zid in {zone_uid, wid_upper} or (parent_wid and r_zid == parent_wid):
             best_match = r
             best_dist_m = 0.0
             break
+        # Prevent one municipal ward's fogging record from bleeding onto a different municipal ward
+        if is_named_ward and not r_zid.startswith("GPS-"):
+            continue
         dist_m = _haversine_m(lat, lon, float(r["lat"]), float(r["lon"]))
         if dist_m <= float(r["radius_m"]) and dist_m < best_dist_m:
             best_match = r

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EpiGrid v9.0 | Multi-Sensor CDSE PINN-ST-GNN, Gemini Neon/Helium Copilot &amp; Pink Fogging Memory</title>
+  <title>EpiGrid v10.0 | Multi-Sensor CDSE PINN-ST-GNN, Gemini Neon/Helium Copilot &amp; Pink Fogging Memory</title>
 
   <!-- Crisp Modern English + Bangla Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -969,10 +969,10 @@
   <div class="top-nav">
     <div class="brand-box">
       <div class="brand-title">
-        <span>🛰️ EpiGrid v9.0: Multi-Sensor Epidemiological Preemption Engine</span>
+        <span>🛰️ EpiGrid v10.0: Multi-Sensor Epidemiological Preemption Engine</span>
         <span class="badge badge-cyan" id="regionBadge">Ready — Select Area &amp; Click Scan</span>
         <span class="badge badge-purple" id="transferBadge">🧠 Transfer Learning: Checking...</span>
-        <a href="/docs" target="_blank" class="nav-doc-link">📄 Live /docs v9.0</a>
+        <a href="/docs" target="_blank" class="nav-doc-link">📄 Live /docs v10.0</a>
         <a href="/mcp" target="_blank" class="nav-doc-link" style="color:#38bdf8;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);">🔌 MCP (9 Tools)</a>
       </div>
       <div class="brand-subtitle">
@@ -1289,7 +1289,7 @@
   <div class="ops-suite-panel">
     <div class="panel-header" style="border-bottom: none; margin-bottom: 6px; padding-bottom: 0;">
       <div class="panel-title" style="font-size: 0.94rem;">
-        ⚡ EpiGrid v9.0 Executive Operations, Counterfactual Simulation, DGHS Backtesting, Pink Fogging Registry &amp; 6-Tab SHA-256 Governance
+        ⚡ EpiGrid v10.0 Executive Operations, Counterfactual Simulation, DGHS Backtesting, Pink Fogging Registry &amp; 6-Tab SHA-256 Governance
       </div>
       <span class="badge badge-emerald" id="opsSuiteStatusBadge">5 Interactive Decision Modules Ready</span>
     </div>
@@ -3385,11 +3385,95 @@
       return safe;
     }
 
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const toRad = (deg) => (deg * Math.PI) / 180.0;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 6371.0 * 2.0 * Math.atan2(Math.sqrt(a), Math.sqrt(1.0 - a));
+    }
+
+    function buildClientCompactScanContext(fullData) {
+      // Compresses 129-ward Dhaka payload (~1.8 MB) into ~22 KB while keeping ALL 129 wards for instant AI & Admin lookup
+      if (!fullData) return null;
+      const region = fullData.administrative_region || {};
+      const fusion = fullData.multi_sensor_cdse_fusion || {};
+      const sar = fusion.sentinel1_sar_monsoon_fusion || {};
+      const uhi = fusion.sentinel3_slstr_uhi_fusion || {};
+      const bio = fullData.aedes_biological_incubation_summary || {};
+      const meteo = bio.meteorological_window_summary || {};
+      const kinetics = bio.aedes_aegypti_kinetics || {};
+      const xai = fullData.explainable_ai_telemetry || {};
+      const mat = fullData.predictive_probability_matrix || {};
+      const wards = mat.prioritized_urban_ward_forecasts || [];
+      const alerts = fullData.automated_municipal_alert_system || {};
+
+      return {
+        compact_client_v10: true,
+        scan_mode: fullData.scan_mode || "dropdown",
+        horizon_days: fullData.selected_forecast_horizon_days || 14,
+        region: {
+          division: region.division_name,
+          district: region.district_name,
+          authority: region.municipal_authority,
+          center: region.center_coordinates
+        },
+        weather_and_biology: {
+          fused_temp_c: meteo.mean_temperature_c,
+          uhi_delta_c: uhi.mean_uhi_delta_c ?? meteo.sentinel3_uhi_delta_c,
+          humidity_pct: meteo.mean_relative_humidity_pct,
+          rain_14d_mm: meteo.cumulative_14d_precipitation_mm,
+          eip_days: kinetics.extrinsic_incubation_period_eip_days,
+          larval_emergence_days: kinetics.aquatic_larval_emergence_days
+        },
+        multi_sensor: {
+          sar_monsoon_active: Boolean(sar.sar_monsoon_fallback_active),
+          optical_cloud_pct: sar.optical_cloud_fraction_pct,
+          copdem_mean_hem_m: fusion.copdem_hem_mean_vertical_error_m,
+          orbital_sha256: String((fusion.cdse_orbital_provenance || {}).orbital_provenance_sha256 || "").slice(0, 18)
+        },
+        risk_summary: {
+          total_wards: wards.length,
+          critical: mat.critical_risk_wards_count || 0,
+          high: mat.high_risk_wards_count || 0,
+          medium: mat.medium_risk_wards_count || 0,
+          normal: mat.normal_risk_wards_count || 0,
+          pink_protected: mat.pink_protected_wards_count || 0,
+          alerts_dispatched: alerts.automated_alerts_triggered_count || 0,
+          xai_pillars_pct: xai.district_macro_pillars_pct || {}
+        },
+        all_zones: wards.map((w) => {
+          const sp = w.spatial_metrics || {};
+          const bs = w.synchronized_biological_status || {};
+          const tr = w.treatment_status || {};
+          return {
+            zone_id: w.zone_uid || w.ward_sector_id,
+            ward_sector_id: w.ward_sector_id,
+            name: w.municipal_ward_name,
+            lat: w.coordinates?.latitude,
+            lon: w.coordinates?.longitude,
+            horizon_prob_pct: Number((Number(w.horizon_outbreak_probability || 0) * 100).toFixed(1)),
+            ci95_pct: w.epistemic_uncertainty_ci95_pct,
+            risk_tier: w.outbreak_risk_classification,
+            drainage_pct: Number((Number(sp.drainage_efficiency_index || 0.5) * 100).toFixed(1)),
+            uhi_delta_c: sp.sentinel3_uhi_delta_c,
+            r0: bs.basic_reproduction_number_r0,
+            larval_viable: bs.larval_metamorphosis_viable,
+            is_pink_fogged: Boolean(tr.is_pink_active),
+            pink_status: tr.was_previously_fogged ? tr.status_label_en : null
+          };
+        })
+      };
+    }
+
     function applyLocalFoggingUpdate(actionType, recordObj) {
       if (!latestPipelineData || !recordObj) return;
       const mat = latestPipelineData.predictive_probability_matrix || {};
       const wards = mat.prioritized_urban_ward_forecasts || [];
       const targetId = String(recordObj.zone_id || "").toUpperCase();
+      const targetIsGps = targetId.startsWith("GPS-");
       const recLat = parseFloat(recordObj.coordinates?.latitude);
       const recLon = parseFloat(recordObj.coordinates?.longitude);
       const recRadM = parseFloat(recordObj.radius_m || 275);
@@ -3398,9 +3482,15 @@
         const wUid = String(w.zone_uid || w.ward_sector_id || "").toUpperCase();
         const wSid = String(w.ward_sector_id || "").toUpperCase();
         const wTrId = String((w.treatment_status || {}).zone_id || "").toUpperCase();
-        let matched = (targetId && (wUid === targetId || wSid === targetId || wTrId === targetId));
+        const isNamedWard = Boolean(wSid) && !wSid.startsWith("GPS-");
 
-        if (!matched && actionType === "mark_fogged" && !isNaN(recLat) && !isNaN(recLon)) {
+        let matched =
+          actionType === "clear_all_fogged"
+            ? Boolean((w.treatment_status || {}).is_pink_active) || w.outbreak_risk_classification === "FOGGED_PROTECTED_PINK"
+            : Boolean(targetId) && (wUid === targetId || wSid === targetId || wTrId === targetId);
+
+        // Only match by geodesic radius for GPS zones (never bleed one municipal ward onto another)
+        if (!matched && actionType === "mark_fogged" && (targetIsGps || !isNamedWard) && !isNaN(recLat) && !isNaN(recLon)) {
           const distM = haversineKm(w.coordinates.latitude, w.coordinates.longitude, recLat, recLon) * 1000.0;
           if (distM <= recRadM) matched = true;
         }
@@ -3436,7 +3526,7 @@
             status_label_en: `FOGGED (today) — ${protDays}d protection left`,
             status_label_bn: `ফগিং সম্পন্ন (আজ) — আরও ${protDays} দিন সুরক্ষা আছে`
           };
-        } else if (actionType === "clear_fogged") {
+        } else if (actionType === "clear_fogged" || actionType === "clear_all_fogged") {
           const origP = parseFloat(w.pre_treatment_outbreak_probability ?? w.horizon_outbreak_probability ?? 0.2);
           if (w._orig_traj_14d) {
             w.daily_probability_trajectory_14d = { ...w._orig_traj_14d };
@@ -3462,6 +3552,13 @@
           };
         }
       });
+
+      // Keep matrix KPI counts synced for PDF Report & next AI chat turn
+      mat.critical_risk_wards_count = wards.filter((w) => w.outbreak_risk_classification === "CRITICAL_OUTBREAK_IMMINENT").length;
+      mat.high_risk_wards_count = wards.filter((w) => w.outbreak_risk_classification === "HIGH_TRANSMISSION_RISK").length;
+      mat.medium_risk_wards_count = wards.filter((w) => w.outbreak_risk_classification === "MEDIUM_ENDEMIC_RISK").length;
+      mat.normal_risk_wards_count = wards.filter((w) => w.outbreak_risk_classification === "NORMAL_BASELINE_SURVEILLANCE").length;
+      mat.pink_protected_wards_count = wards.filter((w) => w.outbreak_risk_classification === "FOGGED_PROTECTED_PINK").length;
 
       const currentDay = parseInt(document.getElementById("daySlider").value, 10) || 14;
       updateMapHorizon(currentDay, false);
@@ -3757,7 +3854,7 @@
       sendAiChatMessage();
     }
 
-    async function sendAiChatMessage() {
+async function sendAiChatMessage() {
       const inp = document.getElementById("aiChatInput");
       const sendBtn = document.getElementById("aiSendBtn");
       const msg = inp.value.trim();
@@ -3770,20 +3867,36 @@
       const pendingDiv = appendAiBubble("assistant", "⏳ চিন্তা করছি... (Analyzing live scan &amp; sensors)");
       sendBtn.disabled = true;
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 35000);
+
       try {
         const res = await fetch("/api/v1/ai/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
           body: JSON.stringify({
             message: msg,
             language: aiLanguage,
             preferred_model: "helium",
-            scan_context: latestPipelineData,
-            history: aiChatHistory.slice(-6),
+            scan_context: buildClientCompactScanContext(latestPipelineData),
+            history: aiChatHistory.slice(-4),
             admin_key: getAdminKey() || null
           })
         });
-        const data = await res.json();
+
+        const rawText = await res.text();
+        let data = null;
+        try {
+          data = JSON.parse(rawText);
+        } catch (_) {
+          data = null;
+        }
+
+        if (!res.ok || !data) {
+          throw new Error(`HTTP ${res.status}${data?.detail ? `: ${data.detail}` : ""}`);
+        }
+
         pendingDiv.remove();
 
         const used = data.model_used || "gemini";
@@ -3797,13 +3910,24 @@
         aiChatHistory.push({ role: "assistant", text: data.reply || "" });
 
         if (data.action_executed) {
-     await loadActiveInterventions();
-     applyLocalFoggingUpdate(data.action_executed.action, data.action_executed.result);
-   }
+          await loadActiveInterventions();
+          const actList =
+            Array.isArray(data.action_executed.results) && data.action_executed.results.length
+              ? data.action_executed.results
+              : [data.action_executed.result];
+          actList.forEach((recItem) => {
+            if (recItem) applyLocalFoggingUpdate(data.action_executed.action, recItem);
+          });
+        }
       } catch (err) {
         pendingDiv.remove();
-        appendAiBubble("assistant", "⚠️ সার্ভারের সাথে সংযোগ পাওয়া যায়নি। পরে আবার চেষ্টা করুন।");
+        const reason = err?.name === "AbortError" ? "Request timed out (35s)" : (err?.message || "Connection error");
+        appendAiBubble(
+          "assistant",
+          `⚠️ সার্ভারের সাথে সংযোগে সমস্যা হয়েছে (<code>${escapeHtml(reason)}</code>)। অনুগ্রহ করে আবার চেষ্টা করুন।`
+        );
       } finally {
+        clearTimeout(timeoutId);
         sendBtn.disabled = false;
       }
     }
@@ -3833,14 +3957,14 @@
       `).join("");
 
       const w = window.open("", "_blank");
-      w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>EpiGrid v9.0 Official Field Report</title>
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>EpiGrid v10.0 Official Field Report</title>
       <style>body{font-family:Segoe UI,Arial,sans-serif;padding:26px;color:#0f172a;line-height:1.5;}
       h1{font-size:22px;margin-bottom:4px;color:#0c4a6e;} table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;}
       th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;} th{background:#f1f5f9;}
       .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0;} .kpi{border:1px solid #cbd5e1;padding:8px;border-radius:6px;text-align:center;}
       @media print{button{display:none;}}</style></head><body>
       <button onclick="window.print()" style="float:right;padding:8px 14px;background:#0284c7;color:#fff;border:none;border-radius:6px;cursor:pointer;">🖨️ Print / Save PDF</button>
-      <h1>EpiGrid v9.0 — Official Municipal Dengue Situation Report (সরকারি মাঠ প্রতিবেদন)</h1>
+      <h1>EpiGrid v10.0 — Official Municipal Dengue Situation Report (সরকারি মাঠ প্রতিবেদন)</h1>
       <div><strong>Region / এলাকা:</strong> ${escapeHtml(reg.district_name)} (${escapeHtml(reg.municipal_authority)}) | <strong>Horizon:</strong> Day +${d.selected_forecast_horizon_days} | <strong>Generated:</strong> ${escapeHtml(d.execution_timestamp_utc)}</div>
       <div class="grid">
         <div class="kpi"><div style="font-size:11px;">🔴 Critical</div><strong style="font-size:20px;color:#dc2626;">${mat.critical_risk_wards_count ?? 0}</strong></div>

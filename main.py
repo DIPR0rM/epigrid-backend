@@ -50,7 +50,7 @@ from services.intervention_store import (
 from services.gemini_assistant import handle_epigrid_ai_chat
 
 app = FastAPI(
-    title="EpiGrid v9.0: Multi-Sensor CDSE PINN-ST-GNN, Gemini Neon/Helium Copilot & Pink Fogging Memory Command Center",
+    title="EpiGrid v10.0: Multi-Sensor CDSE PINN-ST-GNN, Gemini Neon/Helium Copilot & Pink Fogging Memory Command Center",
     description=(
         "Complete 5-Phase Physics-Informed Spatio-Temporal Graph Neural Network (PINN-ST-GNN) "
         "across all 8 Divisions, 64 Districts, Municipal Wards, and Custom GPS Sectors "
@@ -60,7 +60,7 @@ app = FastAPI(
         "Bilingual Bangla/English Gemini Neon/Helium AI Copilot, Counterfactual Simulator, "
         "Constrained Fleet Optimizer, DGHS 2023–2026 Backtester, and 6-Tab SHA-256 Governance."
     ),
-    version="9.0.0",
+    version="10.0.0",
     docs_url="/swagger",
     redoc_url="/redoc",
 )
@@ -272,7 +272,7 @@ class ClearFoggedRequest(BaseModel):
 async def root():
     return {
         "project": "EpiGrid: Epidemiological Preemption Engine",
-        "version": "9.0.0",
+        "version": "10.0.0",
         "phase": "Phase 5 (v9.0): Multi-Sensor CDSE Fusion, PINN-ST-GNN, Pink Fogging Memory, Gemini Neon/Helium Bangla Copilot & 6-Tab SHA-256 Governance Active",
         "interactive_geospatial_dashboard_url": "/dashboard",
         "live_technical_whitepaper_and_docs_url": "/docs",
@@ -296,7 +296,7 @@ async def health_check():
     return {
         "server": "Uvicorn ASGI",
         "healthy": True,
-        "version": "9.0.0",
+        "version": "10.0.0",
         "phase": 5,
         "capabilities": [
             "4Layer_Permanent_Water_Exclusion_Gate_S2_OSM_Poly_COPDEM_WBM",
@@ -338,7 +338,7 @@ async def serve_geospatial_dashboard():
 @app.get("/docs", response_class=HTMLResponse)
 async def serve_live_technical_whitepaper():
     """
-    Live /docs Module: EpiGrid v8.0 Technical Whitepaper, Multi-Sensor CDSE Architecture
+    Live /docs Module: EpiGrid v10.0 Technical Whitepaper, Multi-Sensor CDSE Architecture
     Blueprint, Mathematical Proof Sheet & Interactive API Hub.
     """
     tl_status = await get_transfer_learning_status()
@@ -354,7 +354,7 @@ async def serve_live_technical_whitepaper():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EpiGrid v8.0 /docs — Multi-Sensor CDSE Whitepaper, Architecture & API Hub</title>
+<title>EpiGrid v10.0 /docs — Multi-Sensor CDSE Whitepaper, Architecture & API Hub</title>
 <style>
   :root {{
     --bg: #070b14; --card: #0f172a; --border: #1e293b;
@@ -391,11 +391,11 @@ async def serve_live_technical_whitepaper():
 <div class="container">
   <div class="header">
     <div>
-      <span class="badge">LIVE /DOCS WHITEPAPER v9.0</span>
+      <span class="badge">LIVE /DOCS WHITEPAPER v10.0</span>
       <span class="badge" style="color:#f472b6;border-color:rgba(244,114,182,0.45);background:rgba(244,114,182,0.14);">🩷 PINK FOGGING MEMORY + GEMINI NEON/HELIUM</span>
       <span class="badge" style="color:#10b981;border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.12);">CDSE MULTI-SENSOR FUSION</span>
       <span class="badge" style="color:#c084fc;border-color:rgba(192,132,252,0.4);background:rgba(192,132,252,0.12);">TEAM: HEURISTIC</span>
-      <h1>EpiGrid v8.0: Multi-Sensor Copernicus PINN-ST-GNN & Governance Command Center</h1>
+      <h1>EpiGrid v10.0: Multi-Sensor Copernicus PINN-ST-GNN & Governance Command Center</h1>
       <p style="color:var(--muted);font-size:14px;">Sentinel-2 Optical + Sentinel-1 C-Band SAR Monsoon Fallback + Sentinel-3 SLSTR 1km UHI + COP-DEM GLO-30 WBM/HEM + CDSE Traceability</p>
     </div>
     <div class="btn-group">
@@ -566,7 +566,7 @@ async def get_dghs_historical_backtest(
     start_year: int = Query(2023, ge=2023, le=2026),
     end_year: int = Query(2026, ge=2023, le=2026),
 ):
-    """Runs EpiGrid v8.0 causal 14-day-lead backtest against 2023–2026 Bangladesh DGHS waves."""
+    """Runs EpiGrid v10.0 causal 14-day-lead backtest against 2023–2026 Bangladesh DGHS waves."""
     dist_obj = resolve_target_district(23.8103, 90.4125, district)
     return run_dghs_historical_backtest(
         district_name=dist_obj["district_name"],
@@ -579,7 +579,7 @@ async def get_dghs_historical_backtest(
 @app.post("/api/v1/simulation/counterfactual")
 async def simulate_counterfactual_what_if(req: CounterfactualRequest = Body(...)):
     """
-    Runs EpiGrid v8.0 Counterfactual What-If Intervention & Climate Stress Simulator.
+    Runs EpiGrid v10.0 Counterfactual What-If Intervention & Climate Stress Simulator.
     Uses client-supplied baseline_forecasts for instant (<50ms) slider response, or runs
     a fresh forecast automatically when called directly via API/MCP.
     """
@@ -682,7 +682,7 @@ async def ingest_cdse_multisensor_catalog(
 @app.get("/api/v1/ai/evaluate-benchmark")
 async def run_automated_quality_and_guardrail_benchmark():
     """
-    Executes the 6-Gate EpiGrid v8.0 Biophysical, Multi-Sensor HEM, DGHS Backtest,
+    Executes the 6-Gate EpiGrid v10.0 Biophysical, Multi-Sensor HEM, DGHS Backtest,
     Hybrid Graph RAG & SHA-256 Governance Regression Suite.
     """
     # Gate 1: Brière thermal reaction norm mortality bounds
@@ -739,7 +739,7 @@ async def run_automated_quality_and_guardrail_benchmark():
     ledger_state = verify_governance_ledger_integrity()
 
     return {
-        "benchmark_suite": "EpiGrid v8.0 6-Gate Biophysical, Multi-Sensor CDSE, DGHS Backtest & Governance Suite",
+        "benchmark_suite": "EpiGrid v10.0 6-Gate Biophysical, Multi-Sensor CDSE, DGHS Backtest & Governance Suite",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "all_regression_gates_passed": bool(
             briere_bounds_valid and idw_differentiated and dem_valid and backtest_valid and rag_valid
@@ -846,7 +846,7 @@ async def mcp_invoke_tool(req: MCPInvokeRequest = Body(...)):
         )
     elif req.tool_name == "ask_epigrid_gemini_copilot":
         result = await handle_epigrid_ai_chat(
-            message=str(args.get("message", "Explain EpiGrid v9.0")),
+            message=str(args.get("message", "Explain EpiGrid v10.0")),
             language=str(args.get("language", "bn")),
             preferred_model=args.get("preferred_model"),
         )
@@ -1010,14 +1010,25 @@ async def chat_with_epigrid_gemini_copilot(req: GeminiChatRequest = Body(...)):
         preferred_model=req.preferred_model,
     )
     act = result.get("action_executed")
-    if act and isinstance(act.get("result"), dict):
+    if act:
         event_tag = (
             "MARK_FOGGED_PINK_VIA_AI"
             if act.get("action") == "mark_fogged"
-            else "CLEAR_FOGGED_REVERT_LIVE_VIA_AI"
+            else (
+                "CLEAR_ALL_FOGGED_VIA_AI"
+                if act.get("action") == "clear_all_fogged"
+                else "CLEAR_FOGGED_REVERT_LIVE_VIA_AI"
+            )
         )
-        ledger_entry = append_intervention_event_to_ledger(act["result"], event_action=event_tag)
-        result["ledger_receipt_sha256"] = ledger_entry.get("sha256_cryptographic_receipt")
+        act_records = act.get("results") or ([act["result"]] if isinstance(act.get("result"), dict) else [])
+        receipts = []
+        for rec_item in act_records:
+            if isinstance(rec_item, dict):
+                ledger_entry = append_intervention_event_to_ledger(rec_item, event_action=event_tag)
+                receipts.append(ledger_entry.get("sha256_cryptographic_receipt"))
+        if receipts:
+            result["ledger_receipt_sha256"] = receipts[0]
+            result["ledger_receipts_sha256"] = receipts
     return result
 
 

@@ -1244,7 +1244,7 @@ def synthesize_ward_nodes(
     uhi_telemetry: dict | None = None,
 ) -> list[dict]:
     """
-    EpiGrid v8.0 Unified Multi-Sensor Zonal Node Synthesizer:
+    EpiGrid v10.0 Unified Multi-Sensor Zonal Node Synthesizer:
     Integrates 4-Layer Water Gate (S2 SCL6 + OSM + Corridor + COP-DEM WBM),
     COP-DEM HEM vertical uncertainty, Sentinel-1 C-Band SAR Monsoon Fallback,
     and Sentinel-3 SLSTR 1 km Urban Heat Island (UHI) temperature deltas into
@@ -1642,7 +1642,7 @@ def run_counterfactual_what_if_simulation(
     hem_uncertainty_override_m: float | None = None,
 ) -> dict:
     """
-    EpiGrid v8.0 Counterfactual What-If Intervention & Climate Stress Simulator:
+    EpiGrid v10.0 Counterfactual What-If Intervention & Climate Stress Simulator:
     Re-evaluates Brière-1 kinetics, standing water retention, larval metamorphosis viability,
     Ross-Macdonald R0, Bayesian +-CI95% (under optional HEM terrain noise override), and
     4-tier outbreak probabilities under municipal interventions or monsoon shocks.
@@ -1808,7 +1808,7 @@ def run_counterfactual_what_if_simulation(
     base_high = sum(1 for s in simulated_wards if s["baseline_tier"] == "HIGH_TRANSMISSION_RISK")
 
     return {
-        "simulator_engine": "EpiGrid v8.0 Biophysical Counterfactual What-If Engine (Brière-1 + Ross-Macdonald + SCS Drainage)",
+        "simulator_engine": "EpiGrid v10.0 Biophysical Counterfactual What-If Engine (Brière-1 + Ross-Macdonald + SCS Drainage)",
         "scenario_parameters": {
             "drainage_upgrade_pct": round(drain_boost * 100.0, 1),
             "rainfall_anomaly_mm": round(rain_shock_mm, 1),
@@ -1845,7 +1845,7 @@ def run_dghs_historical_backtest(
     end_year: int = 2026,
 ) -> dict:
     """
-    EpiGrid v8.0 DGHS 2023–2026 Historical Outbreak Backtesting Engine:
+    EpiGrid v10.0 DGHS 2023–2026 Historical Outbreak Backtesting Engine:
     Evaluates our 14-day-ahead Brière-1 + Ross-Macdonald + UHI + Hydrological persistence
     model against 48 months of Bangladesh DGHS epidemic waves (2023–2026) and reports
     Pearson r, R^2, MAE, RMSE, Brier Score, and Early-Warning Recall/Precision.
@@ -1957,7 +1957,7 @@ def run_dghs_historical_backtest(
         })
 
     return {
-        "backtest_engine": "EpiGrid v8.0 Causal 14-Day-Lead DGHS Historical Validator (2023–2026)",
+        "backtest_engine": "EpiGrid v10.0 Causal 14-Day-Lead DGHS Historical Validator (2023–2026)",
         "calibrated_region": district_name,
         "urban_factor": round(urban_factor, 3),
         "uhi_offset_applied_c": uhi_offset,
@@ -2324,7 +2324,7 @@ async def execute_phase4_stgnn_training_and_forecast(
     dem_profile = (phase3_output.get("target_epicenter") or {}).get("elevation_profile_30m_dem", {})
 
     return {
-        "pipeline_phase": f"Phase 4 (EpiGrid v9.0): Multi-Sensor CDSE PINN-ST-GNN, HEM ±CI95, SAR Monsoon, S3 UHI & Pink Fogging Decay ({horizon_days}d Horizon)",
+        "pipeline_phase": f"Phase 4 (EpiGrid v10.0): Multi-Sensor CDSE PINN-ST-GNN, HEM ±CI95, SAR Monsoon, S3 UHI & Pink Fogging Decay ({horizon_days}d Horizon)",
         "execution_timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "selected_forecast_horizon_days": horizon_days,
         "scan_mode": "custom_latlon" if is_custom_gps else "dropdown",

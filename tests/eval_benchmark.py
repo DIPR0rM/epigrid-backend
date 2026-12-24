@@ -260,6 +260,21 @@ async def run_regression_suite():
         assert compact_ctx["admin_verified"] is False, "Public context must not mark admin verified"
         parsed_cmd = _detect_direct_admin_intent("DNCC-W19 ফগিং শেষ হয়েছে, মার্ক করে দাও", compact_ctx)
         assert parsed_cmd is not None and parsed_cmd["zone_id"] == "DNCC-W19", "Bangla admin intent parser failed"
+        unfog_cmd = _detect_direct_admin_intent("Please mark as unfogged DNCC-W22", compact_ctx)
+        assert unfog_cmd is not None and unfog_cmd["action"] == "clear_fogged" and unfog_cmd["zone_id"] == "DNCC-W22", "Unfogged parser failed"
+
+        # 8e. Cross-ward bleed guard: marking TEST-BENCH-W99 must NOT bleed onto adjacent named ward 300m away
+        adj_lookup = lookup_zone_intervention(test_lat + 0.002, test_lon, "TEST-BENCH-W98", post_treatment_rain_mm=0.0)
+        assert adj_lookup["is_pink_active"] is False, "Municipal ward fogging bled onto neighboring ward!"
+
+        # 8f. 129-ward Dhaka lookup check (Ward #100 must resolve cleanly, never truncated at 6)
+        from services.gemini_assistant import _resolve_target_zone_from_context
+        synthetic_129 = [
+            {"zone_id": f"DNCC-W{i:02d}", "ward_sector_id": f"DNCC-W{i:02d}", "name": f"Dhaka Ward {i}", "lat": 23.75, "lon": 90.40}
+            for i in range(1, 130)
+        ]
+        found_100 = _resolve_target_zone_from_context("DNCC-W100", {"top_scanned_zones": synthetic_129[:8]}, "mark_fogged", all_zones=synthetic_129)
+        assert found_100 is not None and found_100["zone_id"] == "DNCC-W100", "129-ward deep lookup failed"
     finally:
         clear_zone_intervention(test_zone)
 

@@ -315,7 +315,7 @@ def generate_executive_ai_briefing(
         f"{crit_c} Critical, {high_c} High, {med_c} Medium, {norm_c} Normal, and {pink_c} Recently Fogged (Pink) Sectors."
     )
     narrative = (
-        f"EpiGrid v8.0 PINN-ST-GNN & Autograd XAI analysis across {dist_name} ({sensor_clause}; "
+        f"EpiGrid v10.0 PINN-ST-GNN & Autograd XAI analysis across {dist_name} ({sensor_clause}; "
         f"Sentinel-3 SLSTR UHI {mean_uhi:+.2f}°C; COP-DEM HEM σz={mean_hem:.2f}m) attributes {hydro_p}% "
         f"of outbreak pressure to surface waterlogging & drainage impedance, {thermo_p}% to UHI-adjusted "
         f"Brière-1 thermal kinetics (peak lag {peak_lag}), {dghs_p}% to DGHS clinical baseline, and "
@@ -463,7 +463,7 @@ def optimize_constrained_fleet_dispatch(
     min_risk_threshold: float = 0.35,
 ) -> dict:
     """
-    EpiGrid v8.0 Constrained Municipal Crew & Larvicide Fleet Optimizer:
+    EpiGrid v10.0 Constrained Municipal Crew & Larvicide Fleet Optimizer:
     Solves a multi-resource constrained allocation problem across candidate wards
     by ranking sectors on marginal epidemiological impact per unit of crew + chemical
     cost:
@@ -584,7 +584,7 @@ def optimize_constrained_fleet_dispatch(
     coverage_impact_pct = round((total_cases_averted / max(1.0, total_candidate_cases)) * 100.0, 1)
 
     return {
-        "optimizer_engine": "EpiGrid v8.0 Multi-Constraint Knapsack Fleet & Larvicide Optimizer",
+        "optimizer_engine": "EpiGrid v10.0 Multi-Constraint Knapsack Fleet & Larvicide Optimizer",
         "budget_constraints": {
             "available_crews": crews_cap,
             "temephos_budget_liters": round(tem_cap, 2),
@@ -910,7 +910,7 @@ async def execute_phase5_command_and_alerting(
     force_sar_mode: bool = False,
 ) -> dict:
     """
-    Phase 5 Master Orchestrator (EpiGrid v8.0):
+    Phase 5 Master Orchestrator (EpiGrid v10.0):
     Executes Multi-Sensor CDSE Fusion -> PINN-ST-GNN + HEM ±CI95 -> Hybrid Graph RAG ->
     Constrained Fleet Optimization -> CDSE-Traceability-Chained SHA-256 Dispatch Ledger ->
     6-Tab Governance & Self-Test Center.
@@ -1190,7 +1190,7 @@ async def execute_phase5_command_and_alerting(
 
     return {
         "pipeline_phase": (
-            f"Phase 5 (EpiGrid v9.0): Multi-Sensor CDSE Fusion, PINN-ST-GNN, Pink Fogging Memory, "
+            f"Phase 5 (EpiGrid v10.0): Multi-Sensor CDSE Fusion, PINN-ST-GNN, Pink Fogging Memory, "
             f"Gemini Neon/Helium Copilot & 6-Tab SHA-256 Governance (Day +{horizon_days} Horizon)"
         ),
         "execution_timestamp_utc": timestamp_utc,
