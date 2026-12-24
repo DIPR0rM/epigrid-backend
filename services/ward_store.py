@@ -1,6 +1,7 @@
 import os
 import json
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from typing import Any
 
@@ -10,14 +11,22 @@ WARDS_DB_PATH = os.getenv("EPIGRID_WARDS_DB", "data/bangladesh_wards.db")
 _MEMORY_CACHE: dict[str, Any] = {}
 
 
-def _get_conn() -> sqlite3.Connection:
+@contextmanager
+def _get_conn():
     db_dir = os.path.dirname(WARDS_DB_PATH)
     if db_dir:
         os.makedirs(db_dir, exist_ok=True)
     conn = sqlite3.connect(WARDS_DB_PATH, timeout=15.0)
     conn.execute("PRAGMA journal_mode=WAL;")
     conn.execute("PRAGMA synchronous=NORMAL;")
-    return conn
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def _init_db(conn: sqlite3.Connection) -> None:

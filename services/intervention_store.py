@@ -3,6 +3,7 @@ import math
 import hmac
 import hashlib
 import sqlite3
+from contextlib import contextmanager
 import secrets
 from datetime import datetime, timedelta, timezone
 from dotenv import load_dotenv
@@ -75,14 +76,22 @@ def verify_admin_key(provided_key: str | None) -> bool:
     return secrets.compare_digest(str(provided_key).strip(), expected)
 
 
-def _get_conn() -> sqlite3.Connection:
+@contextmanager
+def _get_conn():
     db_dir = os.path.dirname(INTERVENTION_DB_PATH)
     if db_dir:
         os.makedirs(db_dir, exist_ok=True)
     conn = sqlite3.connect(INTERVENTION_DB_PATH, timeout=10.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL;")
-    return conn
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def init_intervention_db() -> None:
