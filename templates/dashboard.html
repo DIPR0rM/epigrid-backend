@@ -1431,26 +1431,26 @@
 
     <!-- WORKSPACE 2: CONSTRAINED CREW & LARVICIDE FLEET OPTIMIZER -->
     <div id="opsPane-fleet" class="ops-pane">
-      <div class="control-bar" style="background:#0b1324; border:1px solid var(--border-subtle); border-radius:8px; padding:10px 12px; margin-bottom:10px;">
+      <div class="control-bar" style="background:#0b1324; border:1px solid var(--border-subtle); border-radius:8px; padding:10px 12px; margin-bottom:10px; display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end;">
         <div class="input-group">
-          <label>AVAILABLE CREWS</label>
-          <input type="number" id="fleetCrewsInput" value="12" min="1" max="250" style="width:95px;" />
+          <label style="white-space:nowrap;">AVAILABLE CREWS</label>
+          <input type="number" id="fleetCrewsInput" value="12" min="1" max="250" style="width:125px;" />
         </div>
         <div class="input-group">
-          <label>TEMEPHOS 50EC BUDGET (L)</label>
-          <input type="number" id="fleetTemInput" value="80" min="1" max="2500" style="width:130px;" />
+          <label style="white-space:nowrap;">TEMEPHOS 50EC BUDGET (L)</label>
+          <input type="number" id="fleetTemInput" value="80" min="1" max="2500" style="width:175px;" />
         </div>
         <div class="input-group">
-          <label>DELTAMETHRIN ULV BUDGET (L)</label>
-          <input type="number" id="fleetDeltaInput" value="60" min="1" max="2000" style="width:140px;" />
+          <label style="white-space:nowrap;">DELTAMETHRIN ULV BUDGET (L)</label>
+          <input type="number" id="fleetDeltaInput" value="60" min="1" max="2000" style="width:185px;" />
         </div>
         <div class="input-group">
-          <label>MAX SHIFT HOURS</label>
-          <input type="number" id="fleetHoursInput" value="8" min="2" max="16" style="width:95px;" />
+          <label style="white-space:nowrap;">MAX SHIFT HOURS</label>
+          <input type="number" id="fleetHoursInput" value="8" min="2" max="16" style="width:125px;" />
         </div>
         <div class="input-group">
-          <label>MIN RISK THRESHOLD</label>
-          <input type="number" id="fleetThreshInput" value="0.55" min="0.10" max="0.90" step="0.05" style="width:105px;" />
+          <label style="white-space:nowrap;">MIN RISK THRESHOLD</label>
+          <input type="number" id="fleetThreshInput" value="0.55" min="0.10" max="0.90" step="0.05" style="width:140px;" />
         </div>
         <button class="btn-primary" id="runFleetBtn" onclick="runFleetOptimizer()">
           🚚 Optimize Constrained Fleet Allocation
@@ -1490,15 +1490,17 @@
               <tr>
                 <th>#</th>
                 <th>Sector</th>
+                <th>Risk</th>
                 <th>Wave</th>
                 <th>Crews</th>
+                <th>Hrs</th>
                 <th>Tem / Delta (L)</th>
                 <th>Cases Averted</th>
-                <th>ROI</th>
+                <th title="Expected 14-day cases averted per normalized crew + chemical budget unit">ROI</th>
               </tr>
             </thead>
             <tbody id="fleetFundedBody">
-              <tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:16px;">Run an area scan or click Optimize Fleet above.</td></tr>
+              <tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:16px;">Run an area scan or click Optimize Fleet above.</td></tr>
             </tbody>
           </table>
         </div>
@@ -2988,15 +2990,17 @@
               <tr>
                 <td><strong>#${f.dispatch_priority_rank}</strong></td>
                 <td style="color:var(--accent-cyan); font-weight:700;">${f.ward_sector_id}</td>
+                <td>${(Number(f.horizon_probability || 0) * 100).toFixed(1)}%</td>
                 <td>${f.deployment_wave}</td>
-                <td>${f.crews_assigned}</td>
-                <td>${f.temephos_50ec_liters} / ${f.deltamethrin_ulv_liters}</td>
-                <td style="color:var(--accent-emerald); font-weight:700;">${f.expected_cases_averted}</td>
-                <td>${f.roi_efficiency_score}</td>
+                <td>${f.crews_assigned > 1 ? `<span class="badge badge-orange" title="2-crew surge assigned for critical ward exceeding 75% of shift">${f.crews_assigned} (Surge)</span>` : f.crews_assigned}</td>
+                <td>${Number(f.estimated_hours || 0).toFixed(1)}h</td>
+                <td>${Number(f.temephos_50ec_liters || 0).toFixed(2)} / ${Number(f.deltamethrin_ulv_liters || 0).toFixed(2)}</td>
+                <td style="color:var(--accent-emerald); font-weight:700;">${Number(f.expected_cases_averted || 0).toFixed(1)}</td>
+                <td title="Cases averted per normalized resource cost unit">${Number(f.roi_efficiency_score || 0).toFixed(1)}</td>
               </tr>
             `)
             .join("")
-        : `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:14px;">No sectors exceed the selected risk threshold.</td></tr>`;
+        : `<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:14px;">No sectors exceed the selected risk threshold.</td></tr>`;
 
       document.getElementById("fleetOverflowBody").innerHTML = overflow.length
         ? overflow

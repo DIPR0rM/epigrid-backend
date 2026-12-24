@@ -567,9 +567,9 @@ def optimize_constrained_fleet_dispatch(
             bottleneck = []
             if c["crews_assigned"] > rem_crews:
                 bottleneck.append("Crews")
-            if c["temephos_50ec_liters"] > rem_tem:
+            if c["temephos_50ec_liters"] > rem_tem + 1e-6:
                 bottleneck.append("Temephos_50EC")
-            if c["deltamethrin_ulv_liters"] > rem_delta:
+            if c["deltamethrin_ulv_liters"] > rem_delta + 1e-6:
                 bottleneck.append("Deltamethrin_ULV")
             overflow_item = dict(c)
             overflow_item["allocation_status"] = "MUTUAL_AID_OVERFLOW_QUEUED"
