@@ -273,7 +273,7 @@ async def root():
     return {
         "project": "EpiGrid: Epidemiological Preemption Engine",
         "version": "10.0.0",
-        "phase": "Phase 5 (v9.0): Multi-Sensor CDSE Fusion, PINN-ST-GNN, Pink Fogging Memory, Gemini Neon/Helium Bangla Copilot & 6-Tab SHA-256 Governance Active",
+        "phase": "Phase 5 (v10.0): Multi-Sensor CDSE Fusion, PINN-ST-GNN, Pink Fogging Memory, Gemini Neon/Helium Bangla Copilot & 6-Tab SHA-256 Governance Active",
         "interactive_geospatial_dashboard_url": "/dashboard",
         "live_technical_whitepaper_and_docs_url": "/docs",
         "swagger_openapi_console_url": "/swagger",
