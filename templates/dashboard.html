@@ -3685,13 +3685,140 @@
       await unlockAdminSession("panelAdminKeyInput");
     }
 
+    let persistentPinkLayerGroup = null;
+    let persistentPinkRetryCount = 0;
+
+    function renderPersistentPinkMarkers() {
+      if (!mapInstance) {
+        if (persistentPinkRetryCount < 10) {
+          persistentPinkRetryCount += 1;
+          setTimeout(renderPersistentPinkMarkers, 350);
+        }
+        return;
+      }
+      persistentPinkRetryCount = 0;
+
+      if (!mapInstance.getPane("pinkOverlayPane")) {
+        const pinkPane = mapInstance.createPane("pinkOverlayPane");
+        pinkPane.style.zIndex = 620;
+      }
+      if (!persistentPinkLayerGroup) {
+        persistentPinkLayerGroup = L.layerGroup().addTo(mapInstance);
+      }
+      persistentPinkLayerGroup.clearLayers();
+
+      const nowMs = Date.now();
+      const activeItems = (cachedInterventions || []).filter((item) => {
+        if (!item || !item.is_pink_active) return false;
+        if (item.protection_remaining_days != null && Number(item.protection_remaining_days) <= 0) {
+          return false;
+        }
+        if (item.expires_at_utc) {
+          const expMs = Date.parse(item.expires_at_utc);
+          if (!Number.isNaN(expMs) && expMs <= nowMs) return false;
+        }
+        return true;
+      });
+
+      activeItems.forEach((item) => {
+        let lat = parseFloat(item.lat ?? item.latitude ?? item.coordinates?.latitude);
+        let lon = parseFloat(item.lon ?? item.longitude ?? item.coordinates?.longitude);
+        if ((Number.isNaN(lat) || Number.isNaN(lon)) && typeof latestWardById === "object") {
+          const fallbackWard = latestWardById[item.zone_id];
+          if (fallbackWard && fallbackWard.coordinates) {
+            lat = parseFloat(fallbackWard.coordinates.latitude);
+            lon = parseFloat(fallbackWard.coordinates.longitude);
+          }
+        }
+        if (Number.isNaN(lat) || Number.isNaN(lon)) return;
+
+        const radM = Math.max(150, Math.min(1200, parseFloat(item.radius_m ?? item.radius ?? 450) || 450));
+        const pct = Math.min(100, Math.max(0, Number(item.protection_strength_pct || 0)));
+        const remDays = item.protection_remaining_days != null ? Number(item.protection_remaining_days).toFixed(1) : "--";
+        const sinceDays = item.days_since_fogging != null ? item.days_since_fogging : 0;
+        const safeId = escapeHtml(item.zone_id || "");
+        const safeName = escapeHtml(item.zone_name || item.zone_id || "Fogged Zone");
+        const safeTreat = escapeHtml(item.treatment_label_en || "Fogging & Larvicide");
+        const washHtml = item.rain_washout_warning
+          ? `<div style="margin-top:4px; color:#fb923c; font-size:0.72rem;">🌧️ Post-treatment rain washout advisory</div>`
+          : "";
+
+        // 1. Subtle dashed protective coverage zone (non-blocking)
+        L.circle([lat, lon], {
+          radius: radM,
+          color: "#ec4899",
+          weight: 1.5,
+          dashArray: "5, 5",
+          fillColor: "#f472b6",
+          fillOpacity: 0.12,
+          interactive: false
+        }).addTo(persistentPinkLayerGroup);
+
+        // 2. Soft glowing Pink aura (non-blocking, above scan dots)
+        L.circleMarker([lat, lon], {
+          pane: "pinkOverlayPane",
+          radius: 14,
+          color: "#f472b6",
+          weight: 0,
+          fillColor: "#ec4899",
+          fillOpacity: 0.28,
+          interactive: false
+        }).addTo(persistentPinkLayerGroup);
+
+        // 3. Crisp persistent Pink dot with live protection popup
+        const pinkDot = L.circleMarker([lat, lon], {
+          pane: "pinkOverlayPane",
+          radius: 8,
+          color: "#fdf2f8",
+          weight: 2.5,
+          fillColor: "#ec4899",
+          fillOpacity: 0.98
+        }).addTo(persistentPinkLayerGroup);
+
+        pinkDot.bindTooltip(
+          `🩷 ${safeId} • Fogged (${remDays}d left)`,
+          { direction: "top", offset: [0, -8] }
+        );
+
+        pinkDot.bindPopup(`
+          <div style="min-width:210px; font-family:inherit;">
+            <div style="font-weight:800; color:#ec4899; font-size:0.85rem; margin-bottom:4px;">
+              🩷 FOGGED &amp; PROTECTED ZONE
+            </div>
+            <div style="font-weight:700; font-size:0.82rem;">${safeName} (${safeId})</div>
+            <div style="font-size:0.74rem; color:#475569; margin-top:3px;">${safeTreat}</div>
+            <div style="font-size:0.74rem; margin-top:6px; line-height:1.45;">
+              <strong>Remaining Duration:</strong> ${remDays} days left<br/>
+              <strong>Protection Strength:</strong> ${pct}% (${sinceDays}d ago)
+            </div>
+            ${washHtml}
+            <div style="margin-top:8px;">
+              <button
+                onclick="undoZoneFogging('${safeId}')"
+                style="background:#1e293b; color:#f8fafc; border:1px solid #ec4899; border-radius:6px; padding:4px 10px; font-size:0.72rem; cursor:pointer;"
+              >↩ Mark as Unfogged</button>
+            </div>
+          </div>
+        `);
+      });
+    }
+
+    if (!window.__epigridPinkExpiryWatcher) {
+      window.__epigridPinkExpiryWatcher = setInterval(() => {
+        if (Array.isArray(cachedInterventions) && cachedInterventions.some((z) => z && z.is_pink_active)) {
+          loadActiveInterventions();
+        }
+      }, 60000);
+    }
+
     async function loadActiveInterventions() {
       const tbody = document.getElementById("activeInterventionsBody");
       if (!tbody) return;
       try {
-        const res = await fetch("/api/v1/interventions/active?include_expired=true");
+        const res = await fetch("/api/v1/interventions/active?include_expired=true", { cache: "no-store" });
         const data = await res.json();
         cachedInterventions = data.interventions || [];
+        renderPersistentPinkMarkers();
         if (!cachedInterventions.length) {
           tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:18px;">No zones marked as fogged yet. Unlock Admin and mark a zone on the left (or ask Gemini AI!).</td></tr>`;
           return;
